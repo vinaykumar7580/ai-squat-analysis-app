@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+backend/models/*.task
+backend/jobs/
+node_modules/
+frontend/dist/
+.env

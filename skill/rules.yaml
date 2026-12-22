@@ -1,0 +1,595 @@
+# =============================================================================
+# Squat assessment skill — machine-readable rules
+# =============================================================================
+# Source document: "The Squat" chapter (Document_for_skill.pdf), appended to
+# AI_Engineer_Hiring_Assignment.pdf.
+#
+# CITATION CONVENTION
+#   ref_pages  = reference pages 1–35 of Document_for_skill.pdf
+#   PDF page   = ref_page + 3 in the combined assignment PDF (pages 4–38)
+#
+# THIS FILE IS THE SINGLE SOURCE OF TRUTH.
+#   The rule engine reads it at runtime and the AI agent receives it in its
+#   prompt. Editing a value here changes the assessment; no code change needed.
+#
+# NUMBERS — WHERE THEY COME FROM
+#   origin: document        → the number is written in the source document
+#   origin: implementation  → OUR tolerance / measurement band. NOT a document
+#                             requirement. It must never be presented as one.
+#
+# DECISION BANDS
+#   Each assessable rule has a `meets` band and one or more `fails` bands.
+#   A value inside `meets`  → "meets_standard"
+#   A value inside a `fails` band → "does_not_meet_standard"
+#   Anything in between (the borderline zone) → "cannot_assess" (reason: borderline)
+#   The gap between the bands exists because landmark positions carry
+#   measurement error; we prefer "cannot assess" over invented precision.
+#
+# SIDE-VIEW ASSESSABILITY
+#   assessable      → can be measured from a side-view video with pose landmarks
+#   partial         → measurable with a weaker proxy; result carries extra uncertainty
+#   not_assessable  → cannot be judged from a side view; always "cannot_assess"
+# =============================================================================
+
+skill_version: "1.0.0"
+
+source_document:
+  title: "The Squat (Document_for_skill.pdf)"
+  ref_page_range: [1, 35]
+  pdf_page_offset: 3          # PDF page = ref page + 3
+  squat_style: "Low-bar back squat (ref p.2, p.13)"
+
+# -----------------------------------------------------------------------------
+# Global quality gates (all origin: implementation)
+# If a gate fails, every rule that depends on the affected landmarks returns
+# cannot_assess with the listed reason instead of a guess.
+# -----------------------------------------------------------------------------
+quality_gates:
+  min_landmark_visibility:
+    value: 0.5
+    origin: implementation
+    note: "MediaPipe visibility score below this → landmark treated as not observed."
+  min_tracked_fraction_per_rep:
+    value: 0.8
+    origin: implementation
+    note: "At least 80% of a rep's frames must have the required landmarks observed."
+  side_view_max_shoulder_width_ratio:
+    value: 0.35
+    origin: implementation
+    note: >
+      Horizontal distance between left and right shoulder divided by torso length.
+      Above this, the camera is probably facing the lifter (front/oblique view)
+      and side-view rules are not assessed.
+  bar_tracking_required_for:
+    - bar_over_midfoot
+    - bar_path_vertical
+
+reason_codes:
+  borderline: "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  low_visibility: "Required body landmarks were not clearly visible (occluded, out of frame or low tracking confidence)."
+  bar_not_tracked: "The barbell could not be tracked reliably, so bar-position rules cannot be judged."
+  not_side_view: "The video does not appear to be a side view."
+  rep_incomplete: "The repetition was cut off at the start or end of the video."
+  not_visible_from_side: "This criterion cannot be judged from a side-view video."
+  not_in_video_scope: "This criterion concerns setup or programming that a single squat video does not show."
+
+# =============================================================================
+# RULES
+# =============================================================================
+rules:
+
+  # ---------------------------------------------------------------------------
+  # 1. DEPTH
+  # ---------------------------------------------------------------------------
+  - id: depth_below_parallel
+    name: "Squat depth — hip crease below top of the knee"
+    category: depth
+    side_view: assessable
+    source:
+      ref_pages: [2, 15, 33, 35]
+      sections:
+        - "Figure 2-1 (depth landmarks)"
+        - "Squat Depth – Safety and Importance"
+        - "The Important Things You're Going to Do Wrong — Depth"
+    quotes:
+      - ref_page: 2
+        text: "The top of the patella (A) and the hip joint, as identified by the apex in the crease of the shorts (B). The B side of the plane formed by these two points must drop below parallel with the ground."
+      - ref_page: 15
+        text: "Correctly is deep, with hips dropping below level with the top of the patellas (see Figure 2-1)."
+      - ref_page: 33
+        text: "DO NOT accept anything less than full depth, ever, from this point on."
+    standard: "At the bottom of each rep the hip joint (crease) must be lower than the top of the kneecap."
+    assessment:
+      phase: bottom
+      metric: depth_margin
+      unit: "thigh lengths; positive = hip landmark BELOW knee landmark"
+      proxy_note: >
+        The document itself identifies point B as the hip joint, which matches
+        the pose model's hip landmark. Point A (top of the patella) is NOT a
+        pose landmark: the model gives the knee joint centre, which sits lower
+        than the top of the kneecap. So "hip below knee-centre" guarantees
+        "hip below top of patella", but a hip slightly above the knee-centre
+        may or may not be below the top of the patella. The bands below are
+        chosen so that a 'meets' verdict is always defensible.
+      meets:
+        min: 0.02
+        origin: implementation
+      fails:
+        - max: -0.15
+          label: above_parallel
+          origin: implementation
+      # between -0.15 and +0.02 → cannot_assess (borderline)
+    feedback:
+      meets: "Hip crease dropped below the top of the knee — full depth as defined in Figure 2-1 (ref p.2, p.15)."
+      above_parallel: >
+        This rep stayed above parallel. The document lists the usual causes:
+        not looking down, not shoving the knees out, a stance that is too narrow
+        or too wide, or not committing to going deep (ref p.35). It also notes
+        that "most of the time, if you are high, it is because your knees are
+        not out" (ref p.33).
+
+  # ---------------------------------------------------------------------------
+  # 2. BAR OVER MIDFOOT AT THE BOTTOM
+  # ---------------------------------------------------------------------------
+  - id: bar_over_midfoot
+    name: "Bar over the middle of the foot at the bottom"
+    category: balance
+    side_view: assessable
+    requires_bar_tracking: true
+    source:
+      ref_pages: [8, 9, 11, 22, 32]
+      sections:
+        - "Loaded Human Movement — midfoot balance (Figure 2-5)"
+        - "Figure 2-13 caption"
+        - "Figure 2-22 caption"
+    quotes:
+      - ref_page: 8
+        text: "the lifter/barbell system will be in balance when it is directly over the middle of the foot"
+      - ref_page: 8
+        text: "Very simply, the midfoot is exactly halfway between either end of the sole of the shoe."
+      - ref_page: 11
+        text: "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point."
+      - ref_page: 32
+        text: "Your weight should stay evenly balanced over the middle of your feet."
+    standard: "At the bottom of the rep the bar is vertically over the midfoot (halfway between heel and toe)."
+    context_caveat:
+      ref_page: 8
+      text: "at light weights, where the mass is primarily that of the body itself, the bar may be forward of the midfoot in a position of stability, and as the weight increases, the bar comes into balance more directly over the midfoot."
+      effect: "The load is unknown from video, so a forward bar on a light set is reported with this caveat."
+    assessment:
+      phase: bottom
+      metric: bar_midfoot_offset
+      unit: "foot lengths; positive = bar FORWARD of midfoot (toward the toes)"
+      meets:
+        min: -0.20
+        max: 0.20
+        origin: implementation
+      fails:
+        - min: 0.40
+          label: bar_forward
+          origin: implementation
+        - max: -0.40
+          label: bar_behind
+          origin: implementation
+    feedback:
+      meets: "The bar was over the midfoot at the bottom — the balanced position shown in Figure 2-5 (ref p.9)."
+      bar_forward: >
+        The bar drifted forward of the midfoot. The document says balance
+        problems usually indicate a back angle that is too vertical: "make sure
+        you're sitting back and leaning forward enough" (ref p.32–33).
+        "Flopping forward allows the bar to drop forward of the midfoot" (ref p.32).
+      bar_behind: >
+        The bar sat behind the midfoot. Aim to keep the bar "directly over the
+        middle of the foot" (ref p.8) with your weight evenly balanced over the
+        middle of your feet (ref p.32).
+
+  # ---------------------------------------------------------------------------
+  # 3. VERTICAL BAR PATH
+  # ---------------------------------------------------------------------------
+  - id: bar_path_vertical
+    name: "Bar travels in a vertical line"
+    category: balance
+    side_view: assessable
+    requires_bar_tracking: true
+    source:
+      ref_pages: [6, 10, 11]
+      sections:
+        - "Loaded Human Movement"
+    quotes:
+      - ref_page: 6
+        text: "a straight vertical line is also the most efficient bar path for a barbell moving through space in a gravitational framework."
+      - ref_page: 10
+        text: "when you squat down and stand back up, your body’s COM is in balance when it travels in a vertical line directly over this point."
+      - ref_page: 11
+        text: "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done during the lift."
+    standard: "Across the whole rep, the bar moves up and down in a straight vertical line with minimal forward/back drift."
+    assessment:
+      phase: full_rep
+      metric: bar_horizontal_range
+      unit: "foot lengths; total horizontal travel of the bar during the rep"
+      meets:
+        max: 0.30
+        origin: implementation
+      fails:
+        - min: 0.50
+          label: bar_drift
+          origin: implementation
+    feedback:
+      meets: "The bar path stayed close to vertical — the most efficient path described on ref p.6."
+      bar_drift: >
+        The bar drifted forward/back during the rep. Any horizontal movement is
+        not work against gravity (ref p.6–7); the goal is to keep the bar
+        "directly over the midfoot through the complete range of motion" (ref p.11).
+
+  # ---------------------------------------------------------------------------
+  # 4. BACK ANGLE AT THE BOTTOM
+  # ---------------------------------------------------------------------------
+  - id: back_angle_bottom
+    name: "Back angle at the bottom (about 45°)"
+    category: posture
+    side_view: assessable
+    source:
+      ref_pages: [11, 22, 33, 35]
+      sections:
+        - "Figure 2-5 / angle definitions"
+        - "Figure 2-13 caption and bottom-position details"
+        - "The Important Things You're Going to Do Wrong — Back angle"
+    quotes:
+      - ref_page: 11
+        text: "The back angle is formed by the plane of the torso and the floor, which is assumed to be horizontal"
+      - ref_page: 22
+        text: "the back is at an angle (about 45 degrees) that will place the bar over the middle of the foot."
+      - ref_page: 22
+        text: "your back is inclined at about a 45-degree angle, not at all vertical."
+      - ref_page: 35
+        text: "Your back will (usually) be too vertical ... or your back will be too horizontal, due to your failure to keep your chest up."
+    standard: "At the bottom, the torso is inclined at about 45° to the floor — neither vertical nor horizontal."
+    document_numbers:
+      - value: 45
+        unit: degrees
+        origin: document
+        text: "about 45 degrees (ref p.22)"
+    assessment:
+      phase: bottom
+      metric: back_angle
+      unit: "degrees between the shoulder–hip line and horizontal (0 = horizontal, 90 = vertical)"
+      proxy_note: "The shoulder–hip line approximates 'the plane of the torso' (ref p.11)."
+      meets:
+        min: 33
+        max: 57
+        origin: implementation
+        note: "45° ± 12°. The document says 'about 45' without a tolerance; the band is ours."
+      fails:
+        - min: 65
+          label: too_vertical
+          origin: implementation
+        - max: 25
+          label: too_horizontal
+          origin: implementation
+    feedback:
+      meets: "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22)."
+      too_vertical: >
+        The torso was too upright. "Remember that the back angle will not be
+        vertical at all; sit back, lean forward, and shove your knees out"
+        (ref p.33). A too-vertical back is often due to a faulty mental picture
+        of the hips or to the bar sitting too high on the back (ref p.35).
+      too_horizontal: >
+        The torso was too horizontal. The document attributes this to "failure
+        to keep your chest up" (ref p.35). Lifting the elbows and chest together
+        keeps the upper back tight (ref p.29).
+
+  # ---------------------------------------------------------------------------
+  # 5. KNEES SLIGHTLY FORWARD OF THE TOES
+  # ---------------------------------------------------------------------------
+  - id: knee_forward_of_toes
+    name: "Knees just a little forward of the toes at the bottom"
+    category: posture
+    side_view: partial
+    partial_reason: "The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+    source:
+      ref_pages: [17, 22]
+      sections:
+        - "Squat Depth – Safety and Importance (partial squats)"
+        - "Figure 2-13 caption and bottom-position details"
+    quotes:
+      - ref_page: 22
+        text: "the knees are just a little forward of the toes"
+      - ref_page: 17
+        text: "the partial squat also forces the knees quite forward of the midfoot – much more so than the low-bar squat form we will be using, which keeps the knees back and uses the hips as the primary mover of the load."
+    standard: "At the bottom the knees are only slightly in front of the toes."
+    assessment:
+      phase: bottom
+      metric: knee_toe_offset
+      unit: "foot lengths; positive = knee FORWARD of the toe tip"
+      meets:
+        min: -0.05
+        max: 0.35
+        origin: implementation
+      fails:
+        - min: 0.60
+          label: knees_far_forward
+          origin: implementation
+        - max: -0.20
+          label: knees_behind_toes
+          origin: implementation
+    feedback:
+      meets: "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22)."
+      knees_far_forward: >
+        Knees travelled well forward of the toes. The low-bar squat "keeps the
+        knees back and uses the hips as the primary mover" (ref p.17): sit back
+        and keep the back at about 45° (ref p.22).
+      knees_behind_toes: >
+        Knees stayed behind the toes. The document's bottom position has the
+        knees "just a little forward of the toes" (ref p.22).
+
+  # ---------------------------------------------------------------------------
+  # 6. HIP DRIVE OUT OF THE BOTTOM
+  # ---------------------------------------------------------------------------
+  - id: hip_drive
+    name: "Hip drive — hips up first, not chest up"
+    category: hip_drive
+    side_view: partial
+    partial_reason: "Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+    source:
+      ref_pages: [1, 22, 23, 32, 35]
+      sections:
+        - "Introduction (hip drive)"
+        - "Generating hip drive"
+        - "Figure 2-22 caption"
+        - "The Important Things You're Going to Do Wrong — Hip drive"
+    quotes:
+      - ref_page: 22
+        text: "come up out of the bottom by driving your butt straight up in the air. Up, not forward."
+      - ref_page: 23
+        text: "Hip extension is the first part of the upward drive out of the bottom."
+      - ref_page: 32
+        text: "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+      - ref_page: 35
+        text: "You will lift your chest instead of driving your hips up. This will kill your power out of the bottom by making your back angle too vertical."
+    standard: "Out of the bottom, the hips drive straight up while the back angle is held; the chest does not lift first."
+    assessment:
+      phase: early_ascent
+      phase_definition: "From the bottom frame until the hip has risen one third of the rep's vertical range."
+      metric: early_ascent_back_angle_change
+      unit: "degrees; positive = torso became MORE VERTICAL (chest rose first)"
+      meets:
+        min: -10
+        max: 10
+        origin: implementation
+      fails:
+        - min: 20
+          label: chest_up_first
+          origin: implementation
+        - max: -20
+          label: hips_shoot_up
+          origin: implementation
+    feedback:
+      meets: "The back angle held as the hips drove up out of the bottom — hip drive as described on ref p.22–23."
+      chest_up_first: >
+        The chest lifted before the hips drove up, making the back angle more
+        vertical — exactly the error described on ref p.35. Think about driving
+        "your butt straight up in the air. Up, not forward" (ref p.22), like "a
+        chain hooked to your hips" (ref p.22, Figure 2-14). Keeping the eyes on
+        the floor 4–5 feet ahead helps hip drive (ref p.24).
+      hips_shoot_up: >
+        The hips rose much faster than the bar and the torso tipped forward.
+        Figure 2-22 warns that "flopping forward allows the bar to drop forward
+        of the midfoot" (ref p.32). Hold the back angle tight as you drive up.
+
+  # ---------------------------------------------------------------------------
+  # 7. FEET FLAT / HEELS DOWN
+  # ---------------------------------------------------------------------------
+  - id: heels_down
+    name: "Feet flat, heels down at the bottom"
+    category: balance
+    side_view: partial
+    partial_reason: "The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+    source:
+      ref_pages: [22, 24]
+      sections:
+        - "Figure 2-13 caption and bottom-position details"
+        - "Generating hip drive (gaze experiment)"
+    quotes:
+      - ref_page: 22
+        text: "the feet are flat on the ground at the correct angle"
+      - ref_page: 22
+        text: "Your feet are flat on the floor"
+      - ref_page: 24
+        text: "Assume the bottom position with knees out, toes out, and heels down."
+    standard: "Heels stay on the floor throughout; the feet stay flat."
+    assessment:
+      phase: bottom
+      metric: heel_lift
+      unit: "foot lengths; heel rise at the bottom compared with the standing start"
+      meets:
+        max: 0.05
+        origin: implementation
+      fails:
+        - min: 0.12
+          label: heels_up
+          origin: implementation
+    feedback:
+      meets: "Heels stayed down — feet flat as in Figure 2-13 (ref p.22)."
+      heels_up: >
+        The heels appear to lift at the bottom, shifting weight toward the toes.
+        Driving "up, not forward ... keeps your weight solidly over the whole
+        foot instead of shifting it to the toes" (ref p.22).
+
+  # ---------------------------------------------------------------------------
+  # 8. NO PAUSE AT THE BOTTOM
+  # ---------------------------------------------------------------------------
+  - id: no_pause_at_bottom
+    name: "No stop at the bottom — immediate turnaround"
+    category: hip_drive
+    side_view: assessable
+    source:
+      ref_pages: [3, 16, 32]
+      sections:
+        - "Stretch-shortening cycle"
+        - "Squat Depth – Safety and Importance (bounce)"
+        - "Adding the bar"
+    quotes:
+      - ref_page: 32
+        text: "don’t stop at the bottom. Just go down and immediately come back up, driving your butt straight up, not forward, out of the bottom."
+      - ref_page: 16
+        text: "the tightened hamstrings, adductors, glutes, and external rotators provide a slight rebound, which will look like a “bounce”; this is the stretch reflex"
+    standard: "The lifter reverses at the bottom without stopping, using the stretch reflex."
+    assessment:
+      phase: bottom
+      metric: bottom_dwell_seconds
+      unit: "seconds the hip stays within 2% of thigh length of its lowest point"
+      meets:
+        max: 0.35
+        origin: implementation
+      fails:
+        - min: 0.80
+          label: paused
+          origin: implementation
+    feedback:
+      meets: "Turned around at the bottom without stopping, using the stretch reflex (ref p.16, p.32)."
+      paused: >
+        There was a noticeable stop at the bottom. The document says "don't stop
+        at the bottom. Just go down and immediately come back up" (ref p.32) —
+        the bounce is the stretch reflex that helps you out of the hole (ref p.3, p.16).
+
+  # ===========================================================================
+  # NOT RELIABLY ASSESSABLE FROM A SIDE VIEW — always cannot_assess
+  # They stay in the skill so the user sees what was NOT checked and why.
+  # ===========================================================================
+
+  - id: eye_gaze_down
+    name: "Eyes on the floor 4–5 feet ahead, chin down"
+    category: head
+    side_view: not_assessable
+    cannot_assess_reason: not_visible_from_side
+    why: "Head landmarks are visible, but gaze direction and a 4–5 ft floor target cannot be measured reliably from pose landmarks."
+    source:
+      ref_pages: [23, 24, 26, 32, 35]
+      sections: ["Generating hip drive (eye gaze)", "Adding the bar", "Important Things — Eye gaze"]
+    quotes:
+      - ref_page: 24
+        text: "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+      - ref_page: 35
+        text: "Eye gaze: You will fail to look down. This will kill your hip drive."
+    self_check: "Have a partner confirm you look at a spot on the floor about 4–5 feet ahead on every rep (ref p.32–33)."
+
+  - id: back_flat
+    name: "Back held flat / in lumbar and thoracic extension"
+    category: posture
+    side_view: not_assessable
+    cannot_assess_reason: not_visible_from_side
+    why: "Pose landmarks give only shoulder and hip points; spinal curvature between them is not measured."
+    source:
+      ref_pages: [22, 29, 32]
+      sections: ["Bottom-position details", "Adding the bar", "Figure 2-22 caption"]
+    quotes:
+      - ref_page: 22
+        text: "Your back should be as flat as you can get it"
+      - ref_page: 32
+        text: "the back is held tight in lumbar and thoracic extension"
+    self_check: "Lift the elbows and chest together to lock the upper back before unracking (ref p.29)."
+
+  - id: bar_position_low_bar
+    name: "Bar just below the spine of the scapula (low-bar)"
+    category: setup
+    side_view: not_assessable
+    cannot_assess_reason: not_visible_from_side
+    why: "The spine of the scapula is under clothing and is not a pose landmark; the bar's height on the back cannot be measured."
+    source:
+      ref_pages: [13, 29, 30, 35]
+      sections: ["Figure 2-8 discussion", "Adding the bar", "Figure 2-19", "Important Things — Bar placement"]
+    quotes:
+      - ref_page: 13
+        text: "The bar should therefore be in the lowest secure position it can occupy on the back, right below the spine of the scapula"
+      - ref_page: 35
+        text: "Bar placement: You will place the bar too high on your back."
+    self_check: "Feel for the bony ridge on the shoulder blade; the bar sits just under it (ref p.29)."
+
+  - id: stance_width_toe_angle
+    name: "Heels shoulder-width apart, toes out about 30°"
+    category: stance
+    side_view: not_assessable
+    cannot_assess_reason: not_visible_from_side
+    why: "Stance width and toe angle are in the frontal/top plane; a side view cannot see them."
+    source:
+      ref_pages: [14, 19, 32, 35]
+      sections: ["Low-bar stance", "Generating hip drive", "Adding the bar", "Important Things — Stance"]
+    document_numbers:
+      - value: 30
+        unit: degrees
+        origin: document
+        text: "toes pointed out at about 30 degrees (ref p.19, p.32)"
+    quotes:
+      - ref_page: 19
+        text: "with the heels about shoulder width apart and the toes pointed out at about 30 degrees."
+    self_check: "Film from the front or look down at your feet before each set (ref p.19)."
+
+  - id: knees_out
+    name: "Knees shoved out, thighs parallel to the feet"
+    category: stance
+    side_view: not_assessable
+    cannot_assess_reason: not_visible_from_side
+    why: "Knee-out tracking is a frontal-plane movement; from the side the near and far knees overlap."
+    source:
+      ref_pages: [14, 22, 33, 35]
+      sections: ["Low-bar stance", "Bottom-position details", "Important Things — Knee position"]
+    quotes:
+      - ref_page: 14
+        text: "knees shoved out so that the thighs stay parallel to the feet"
+      - ref_page: 33
+        text: "Most people who have problems with the squat ... do not shove their knees out enough."
+    self_check: "Film from the front to check the knees track over the toes."
+
+  - id: grip_and_wrists
+    name: "Thumbs on top of the bar, wrists straight, elbows up"
+    category: setup
+    side_view: not_assessable
+    cannot_assess_reason: not_visible_from_side
+    why: "Hands and wrists are small, often hidden behind the plates, and not reliably tracked."
+    source:
+      ref_pages: [27, 28, 29]
+      sections: ["Adding the bar (grip)", "Figure 2-17", "Figure 2-18"]
+    quotes:
+      - ref_page: 28
+        text: "The thumbs should be placed on top of the bar so that the wrists can be held in a straight line with the forearms. The elbows should be cranked up to trap the bar between the hands and the back."
+
+  - id: rack_setup_and_unrack
+    name: "Rack height (mid-sternum), unrack with both feet under the bar, one step back"
+    category: setup
+    side_view: not_assessable
+    cannot_assess_reason: not_in_video_scope
+    why: "Setup happens before the squat set; most videos start after the unrack. Not assessed."
+    source:
+      ref_pages: [26, 27, 30, 31, 35]
+      sections: ["Adding the bar", "Figure 2-21", "Important Things — Rack height"]
+    quotes:
+      - ref_page: 26
+        text: "Set the rack height so that the bar in the rack is at about the level of your mid-sternum."
+      - ref_page: 30
+        text: "ALWAYS STEP BACK OUT OF THE RACK."
+
+  - id: breath_hold
+    name: "Big breath held during the rep"
+    category: setup
+    side_view: not_assessable
+    cannot_assess_reason: not_visible_from_side
+    why: "Breathing is not visible in pose landmarks."
+    source:
+      ref_pages: [32]
+      sections: ["Adding the bar"]
+    quotes:
+      - ref_page: 32
+        text: "Now, take a big breath and hold it"
+
+  - id: programming_sets_and_load
+    name: "Start with the empty bar, sets of five, conservative increments"
+    category: programming
+    side_view: not_assessable
+    cannot_assess_reason: not_in_video_scope
+    why: "Programming advice concerns the whole workout, not the technique of an individual rep."
+    source:
+      ref_pages: [27, 32, 33]
+      sections: ["Adding the bar"]
+    quotes:
+      - ref_page: 33
+        text: "Sets of five are a good number to learn with"
