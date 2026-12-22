@@ -169,7 +169,11 @@ def assess_rep(rep: dict, rules: list[dict], fps: float, method: dict, reason_te
                 },
                 bands={"meets": _band_text(a["meets"], unit),
                        "fails": {f["label"]: _band_text(f, unit) for f in a["fails"]},
-                       "origin": "implementation (our tolerance, not a number from the document)"},
+                       "origin": "implementation (our tolerance, not a number from the document)",
+                       # numbers for the band chart in the UI
+                       "meets_range": {k: a["meets"].get(k) for k in ("min", "max")},
+                       "fail_ranges": [{"label": f["label"], "min": f.get("min"), "max": f.get("max")}
+                                       for f in a["fails"]]},
                 feedback=rule["feedback"].get(label).strip() if label else None,
             )
             if verdict == "cannot_assess" and leaning and leaning != "meets":

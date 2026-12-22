@@ -280,7 +280,10 @@ def measure_rep(ctx, rep, fps, depth_signal):
     # --- bottom metrics -----------------------------------------------------
     if not bottom_ok:
         for m in ("depth_margin", "back_angle", "knee_toe_offset", "heel_lift", "bar_midfoot_offset"):
-            out[m] = unavailable("rep_incomplete" if not rep["bottom_in_view"] else "low_visibility")
+            # A partial movement whose bottom is cut off: rep_incomplete. A
+            # complete rep whose bottom frames are unclear: low_visibility.
+            out[m] = unavailable("rep_incomplete" if not (rep["complete"] or rep["bottom_in_view"])
+                                 else "low_visibility")
     else:
         th, foot, d = ctx.thigh, ctx.foot, ctx.dir
         out["depth_margin"] = _measure(ctx, bot, ["hip", "knee"],

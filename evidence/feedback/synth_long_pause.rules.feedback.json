@@ -216,7 +216,7 @@
    "result": "cannot_assess",
    "explanation": "Measured +0.49 ± 0.14 foot lengths at 31.1 s. Our measurement band for meeting the standard is -0.2 to 0.2 foot lengths. Measurement falls between the meets and fails bands — too close to call given landmark error.",
    "feedback": null,
-   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; bar may not be square to the camera (±0.1 foot); bar tracking jitter. Leaning towards 'bar_forward', but within measurement error of the boundary. The load is unknown from video, so a forward bar on a light set is reported with this caveat. \"at light weights, where the mass is primarily that of the body itself, the bar may be forward of the midfoot in a position of stability, and as the weight increases, the bar comes into balance more directly over the midfoot.\" (ref p.8)"
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; bar may not be square to the camera (±0.1 foot); bar tracking jitter. Leaning towards 'bar_forward', but within measurement error of the boundary. The load cannot be seen in the video. The document notes that \"at light weights, where the mass is primarily that of the body itself, the bar may be forward of the midfoot in a position of stability, and as the weight increases, the bar comes into balance more directly over the midfoot.\" (ref p.8)"
   },
   {
    "rep": 4,
@@ -280,7 +280,7 @@
    "result": "cannot_assess",
    "explanation": "Measured +0.40 ± 0.14 foot lengths at 40.0 s. Our measurement band for meeting the standard is -0.2 to 0.2 foot lengths. Measurement falls between the meets and fails bands — too close to call given landmark error.",
    "feedback": null,
-   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; bar may not be square to the camera (±0.1 foot); bar tracking jitter. Leaning towards 'bar_forward', but within measurement error of the boundary. The load is unknown from video, so a forward bar on a light set is reported with this caveat. \"at light weights, where the mass is primarily that of the body itself, the bar may be forward of the midfoot in a position of stability, and as the weight increases, the bar comes into balance more directly over the midfoot.\" (ref p.8)"
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; bar may not be square to the camera (±0.1 foot); bar tracking jitter. Leaning towards 'bar_forward', but within measurement error of the boundary. The load cannot be seen in the video. The document notes that \"at light weights, where the mass is primarily that of the body itself, the bar may be forward of the midfoot in a position of stability, and as the weight increases, the bar comes into balance more directly over the midfoot.\" (ref p.8)"
   },
   {
    "rep": 5,

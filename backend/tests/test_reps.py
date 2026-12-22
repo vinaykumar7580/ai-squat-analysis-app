@@ -123,3 +123,29 @@ def test_common_sample():
         assert abs(g - w) <= 0.5, (g, w)
     seen = [m["bottom_in_view"] for m in partial(r)]
     assert seen == [False, True, True, True, True, True, True, False]
+
+
+def _main_with_hidden(frames_to_hide):
+    """Main video pose with the near hip made unreadable on some frames."""
+    path = POSE_DIR / "barbell_side_heavy_5reps.pose.json"
+    if not path.exists():
+        pytest.skip("missing main pose")
+    pose = json.loads(path.read_text())
+    for f in pose["frames"]:
+        if f["i"] in frames_to_hide:
+            f["lm"]["right_hip"][2] = 0.1        # below min_landmark_visibility
+    return detect_reps(pose, GATES)
+
+
+def test_one_unclear_frame_next_to_bottom_keeps_it():
+    # Found through the API: the re-encoded main video had one frame with the
+    # hip hidden 4 frames before rep 5's bottom, and all bottom metrics were lost.
+    r = _main_with_hidden({1104})
+    rep5 = complete(r)[4]
+    assert rep5["bottom_i"] == 1108 and rep5["bottom_in_view"]
+
+
+def test_unclear_side_of_bottom_drops_it():
+    # Most of the 0.3 s before the bottom unreadable: the bottom is not trusted.
+    r = _main_with_hidden({1100, 1102, 1104, 1106})
+    assert not any(m["bottom_in_view"] for m in r["reps"] if abs(m["bottom_t"] - 36.93) < 0.5)

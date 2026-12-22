@@ -74,6 +74,7 @@ MAX_FOOT_MOVE_THIGH = 0.5
 # the plate hides the lifter for ~0.5-0.8 s at every bottom, and the last frames
 # before the gap looked like a bottom).
 BOTTOM_CONTEXT_S = 0.3
+BOTTOM_CONTEXT_SHARE = 0.7   # share of those frames that must be usable on each side
 
 CHAIN = ["shoulder", "hip", "knee", "ankle", "heel", "big_toe"]
 BODY = ["shoulder", "hip", "knee", "ankle"]
@@ -307,9 +308,13 @@ def detect_reps(pose: dict, gates: dict | None = None) -> dict:
                 # The lowest point itself was seen (not still descending when the
                 # segment ended / already rising when it began). Bottom-position
                 # rules can use it even when the whole rep is not visible.
+                # One flickering frame next to the bottom must not discard
+                # it: the bottom frame must be usable and most (70%) of the
+                # frames on each side. A real cut removes a whole side.
                 "bottom_in_view": bool(
-                    usable[max(0, p - ctx):p].sum() >= ctx
-                    and usable[p + 1:p + 1 + ctx].sum() >= ctx),
+                    usable[p]
+                    and usable[max(0, p - ctx):p].sum() >= BOTTOM_CONTEXT_SHARE * ctx
+                    and usable[p + 1:p + 1 + ctx].sum() >= BOTTOM_CONTEXT_SHARE * ctx),
                 "incomplete_reason": why or None,
                 "foot_move_thigh": round(foot_move, 2),
                 "tracked_fraction": round(tracked, 2),

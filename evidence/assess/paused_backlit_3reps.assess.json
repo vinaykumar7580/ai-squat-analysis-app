@@ -252,7 +252,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -355,7 +366,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -405,7 +432,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22).",
      "caveats": [
@@ -460,7 +503,23 @@
        "chest_up_first": "≥ 20 °",
        "hips_shoot_up": "≤ -20 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -10,
+       "max": 10
+      },
+      "fail_ranges": [
+       {
+        "label": "chest_up_first",
+        "min": 20,
+        "max": null
+       },
+       {
+        "label": "hips_shoot_up",
+        "min": null,
+        "max": -20
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -511,7 +570,18 @@
       "fails": {
        "heels_up": "≥ 0.12 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": null,
+       "max": 0.05
+      },
+      "fail_ranges": [
+       {
+        "label": "heels_up",
+        "min": 0.12,
+        "max": null
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -562,7 +632,18 @@
       "fails": {
        "paused": "≥ 0.5 s"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": null,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "paused",
+        "min": 0.5,
+        "max": null
+       }
+      ]
      },
      "feedback": "There was a noticeable stop at the bottom. The document says \"don't stop at the bottom. Just go down and immediately come back up\" (ref p.32) — the bounce is the stretch reflex that helps you out of the hole (ref p.3, p.16).",
      "caveats": []
@@ -637,7 +718,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -740,7 +832,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -790,7 +898,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22).",
      "caveats": [
@@ -845,7 +969,23 @@
        "chest_up_first": "≥ 20 °",
        "hips_shoot_up": "≤ -20 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -10,
+       "max": 10
+      },
+      "fail_ranges": [
+       {
+        "label": "chest_up_first",
+        "min": 20,
+        "max": null
+       },
+       {
+        "label": "hips_shoot_up",
+        "min": null,
+        "max": -20
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -896,7 +1036,18 @@
       "fails": {
        "heels_up": "≥ 0.12 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": null,
+       "max": 0.05
+      },
+      "fail_ranges": [
+       {
+        "label": "heels_up",
+        "min": 0.12,
+        "max": null
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -947,7 +1098,18 @@
       "fails": {
        "paused": "≥ 0.5 s"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": null,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "paused",
+        "min": 0.5,
+        "max": null
+       }
+      ]
      },
      "feedback": "There was a noticeable stop at the bottom. The document says \"don't stop at the bottom. Just go down and immediately come back up\" (ref p.32) — the bounce is the stretch reflex that helps you out of the hole (ref p.3, p.16).",
      "caveats": []
@@ -1022,7 +1184,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -1125,7 +1298,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -1175,7 +1364,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22).",
      "caveats": [
@@ -1230,7 +1435,23 @@
        "chest_up_first": "≥ 20 °",
        "hips_shoot_up": "≤ -20 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -10,
+       "max": 10
+      },
+      "fail_ranges": [
+       {
+        "label": "chest_up_first",
+        "min": 20,
+        "max": null
+       },
+       {
+        "label": "hips_shoot_up",
+        "min": null,
+        "max": -20
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -1281,7 +1502,18 @@
       "fails": {
        "heels_up": "≥ 0.12 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": null,
+       "max": 0.05
+      },
+      "fail_ranges": [
+       {
+        "label": "heels_up",
+        "min": 0.12,
+        "max": null
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -1333,7 +1565,18 @@
       "fails": {
        "paused": "≥ 0.5 s"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": null,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "paused",
+        "min": 0.5,
+        "max": null
+       }
+      ]
      },
      "feedback": null,
      "caveats": [

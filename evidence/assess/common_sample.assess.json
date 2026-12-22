@@ -261,7 +261,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -366,7 +377,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -416,7 +443,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -567,7 +610,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
      "caveats": []
@@ -670,7 +724,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22).",
      "caveats": []
@@ -720,7 +790,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -871,7 +957,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
      "caveats": []
@@ -974,7 +1071,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22).",
      "caveats": []
@@ -1024,7 +1137,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -1175,7 +1304,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
      "caveats": []
@@ -1278,7 +1418,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -1328,7 +1484,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -1479,7 +1651,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -1584,7 +1767,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -1634,7 +1833,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -1785,7 +2000,18 @@
       "fails": {
        "above_parallel": "≤ -0.15 thigh lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 0.02,
+       "max": null
+      },
+      "fail_ranges": [
+       {
+        "label": "above_parallel",
+        "min": null,
+        "max": -0.15
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
@@ -1890,7 +2116,23 @@
        "too_vertical": "≥ 65 °",
        "too_horizontal": "≤ 25 °"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": 33,
+       "max": 57
+      },
+      "fail_ranges": [
+       {
+        "label": "too_vertical",
+        "min": 65,
+        "max": null
+       },
+       {
+        "label": "too_horizontal",
+        "min": null,
+        "max": 25
+       }
+      ]
      },
      "feedback": null,
      "caveats": []
@@ -1940,7 +2182,23 @@
        "knees_far_forward": "≥ 0.6 foot lengths",
        "knees_behind_toes": "≤ -0.2 foot lengths"
       },
-      "origin": "implementation (our tolerance, not a number from the document)"
+      "origin": "implementation (our tolerance, not a number from the document)",
+      "meets_range": {
+       "min": -0.05,
+       "max": 0.35
+      },
+      "fail_ranges": [
+       {
+        "label": "knees_far_forward",
+        "min": 0.6,
+        "max": null
+       },
+       {
+        "label": "knees_behind_toes",
+        "min": null,
+        "max": -0.2
+       }
+      ]
      },
      "feedback": null,
      "caveats": [
