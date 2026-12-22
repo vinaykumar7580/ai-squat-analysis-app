@@ -9,3 +9,4 @@ frontend/dist/
 
 # third-party test videos: download with evidence/download_videos.sh
 evidence/videos/*.mp4
+.pytest_cache/

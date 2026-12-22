@@ -19,6 +19,16 @@ confidence drops, e.g. after a camera cut); between detections the person box
 is the last detector box merged with the previous frame's keypoint box.
 Frames are analysed at up to MAX_ANALYSIS_FPS.
 
+Two robustness rules (added after testing on new videos, see
+evidence/REPS_CHECK.md):
+- Hold: if the detector finds nobody but the pose model saw a confident body
+  in the previous frame, keep following the lifter (frame gets "held": true)
+  for at most MAX_HOLD_S after the last detection. Fixes the plate hiding the
+  head and torso at the bottom.
+- Second person: an extra detector box counts as a person only if it is not
+  tiny next to the lifter and the pose model finds a confident body in it.
+  Fixes bags and rack parts being counted as people.
+
 Output (pose.json):
 {
   "video":  {"path", "width", "height", "fps", "frame_count", "duration_s"},
@@ -27,14 +37,16 @@ Output (pose.json):
   "landmark_names": [...],
   "frames": [
     {"i": 0, "t": 0.0, "n_people": 1, "det": true, "box": [x1,y1,x2,y2],
-     "lm": {"left_hip": [x_px, y_px, score], ...}}        # or "lm": null
+     "lm": {"left_hip": [x_px, y_px, score], ...},        # or "lm": null
+     "body_score": 0.8, "held": true}                     # held only when set
   ],
   "stats": {...}
 }
 x/y are pixels in the original frame (origin top-left, y grows downward).
 score is the model's keypoint confidence (0–1). Low score = the model is
-guessing (occluded or out of frame). Later steps treat score < 0.5 as
-"estimated" rather than "observed".
+guessing (occluded or out of frame). Later steps treat score below
+quality_gates.min_landmark_visibility (skill/rules.yaml, 0.4) as "estimated"
+rather than "observed".
 
 Usage:
   python -m pipeline.pose <video.mp4> <out_pose.json> [--max-fps 15]
@@ -60,6 +72,17 @@ MAX_ANALYSIS_FPS = 15.0      # analyse at most this many frames per second
 DET_EVERY = 8                # run the person detector every N analysed frames
 REDETECT_SCORE = 0.35        # ...or sooner if mean body-keypoint score drops below this
 SAME_PERSON_IOU = 0.3  # boxes overlapping less than this count as different people
+# When the plate hides the head and torso at the bottom, the detector can lose
+# the lifter for 1-2 s although the legs are clearly visible (Guijz7yhJtA).
+# Keep the lifter's box while the pose model still finds a confident body in
+# it, for at most MAX_HOLD_S after the detector last saw them.
+MAX_HOLD_S = 3.0
+# The detector also boxes bags and rack parts as people (Yb-L5XW-ZVI,
+# 8xxdbR72Tl8). A second box counts as a person only if it is not tiny next to
+# the lifter and the pose model finds a confident body in it.
+MIN_OTHER_HEIGHT = 0.25      # x lifter box height
+MIN_BOX_HEIGHT_FRAC = 0.15   # boxes shorter than this share of the frame are ignored
+OTHER_PERSON_SCORE = 0.5     # mean body-keypoint score needed to count as a person
 
 # Halpe26 keypoint indices we keep.
 LANDMARKS = {
@@ -103,13 +126,24 @@ def _iou(a, b) -> float:
     return inter / union if union > 0 else 0.0
 
 
-def _count_people(boxes) -> int:
-    """Count boxes that are not duplicates of a bigger box."""
-    kept = []
+def _count_people(frame, boxes, lifter_box, pose) -> int:
+    """People in the frame: the lifter plus every other box that is not a
+    duplicate, not tiny next to the lifter, and in which the pose model finds
+    a confident body (rejects bags, rack parts, plates)."""
+    if lifter_box is None:
+        return 0
+    kept = [lifter_box]
+    others = []
+    min_h = MIN_OTHER_HEIGHT * (lifter_box[3] - lifter_box[1])
     for b in sorted(boxes, key=_area, reverse=True):
         if all(_iou(b, k) < SAME_PERSON_IOU for k in kept):
             kept.append(b)
-    return len(kept)
+            if b[3] - b[1] >= min_h:
+                others.append(b)
+    if not others:
+        return 1
+    _, scores = pose(frame, bboxes=others)
+    return 1 + sum(1 for s in scores if float(np.mean(s[BODY_IDX])) >= OTHER_PERSON_SCORE)
 
 
 def _keypoint_box(kps, scores, w, h, min_score=0.3, pad=0.15):
@@ -150,6 +184,9 @@ def detect_pose(video_path: str | Path, max_fps: float = MAX_ANALYSIS_FPS,
     since_det = det_every   # force detection on the first frame
     last_n_people = 0
     det_runs = 0
+    held_frames = 0
+    last_hit_t = None       # time the detector last found the lifter
+    prev_body_score = 0.0
 
     i = -1
     while True:
@@ -160,29 +197,46 @@ def detect_pose(video_path: str | Path, max_fps: float = MAX_ANALYSIS_FPS,
         if i % stride:
             continue
 
-        entry = {"i": i, "t": round(i / fps, 4), "n_people": last_n_people,
+        t = i / fps
+        entry = {"i": i, "t": round(t, 4), "n_people": last_n_people,
                  "det": False, "box": None, "lm": None}
 
+        held = False
         run_det = since_det >= det_every or det_box is None
         if run_det:
             boxes = [list(map(float, b)) for b in det(frame)]
+            boxes = [b for b in boxes if b[3] - b[1] >= MIN_BOX_HEIGHT_FRAC * height]
             det_runs += 1
             since_det = 0
             entry["det"] = True
-            last_n_people = entry["n_people"] = _count_people(boxes)
-            if boxes:
-                # Track the same person: best overlap with the previous box,
-                # otherwise the largest person in the frame.
-                ref = prev_kp_box or det_box
-                if ref is not None and max(_iou(b, ref) for b in boxes) > 0.3:
-                    det_box = max(boxes, key=lambda b: _iou(b, ref))
-                else:
-                    det_box = max(boxes, key=_area)
+            ref = prev_kp_box or det_box
+            match = ref is not None and boxes and max(_iou(b, ref) for b in boxes) > SAME_PERSON_IOU
+            can_hold = (det_box is not None and prev_kp_box is not None
+                        and prev_body_score >= REDETECT_SCORE
+                        and last_hit_t is not None and t - last_hit_t <= MAX_HOLD_S)
+            if match:
+                # Same person as before: the box overlapping them most.
+                det_box = max(boxes, key=lambda b: _iou(b, ref))
+                last_hit_t = t
+                last_n_people = _count_people(frame, boxes, det_box, pose)
+            elif can_hold:
+                # Detector lost the lifter (or only found someone else) but
+                # the pose model still saw a confident body a moment ago:
+                # keep following the lifter rather than jumping to a new box.
+                held = True
+                last_n_people = _count_people(frame, boxes + [det_box], det_box, pose)
+            elif boxes:
+                # New or lost person: the largest one in the frame.
+                det_box = max(boxes, key=_area)
+                last_hit_t = t
+                last_n_people = _count_people(frame, boxes, det_box, pose)
             else:
                 det_box = None
+                last_n_people = 0
+            entry["n_people"] = last_n_people
 
         box = det_box
-        if box is not None and prev_kp_box is not None and not run_det:
+        if box is not None and prev_kp_box is not None and (held or not run_det):
             box = _union(det_box, prev_kp_box)
 
         if box is not None:
@@ -190,9 +244,12 @@ def detect_pose(video_path: str | Path, max_fps: float = MAX_ANALYSIS_FPS,
             kps, scores = kps[0], scores[0]
             body_score = float(np.mean(scores[BODY_IDX]))
 
-            # Low confidence on a tracked (non-detector) box: re-detect now.
-            if not run_det and body_score < REDETECT_SCORE:
+            # Low confidence on a tracked or held box: re-detect next frame.
+            if (held or not run_det) and body_score < REDETECT_SCORE:
                 since_det = det_every
+            if held:
+                entry["held"] = True
+                held_frames += 1
             entry["box"] = [round(v, 1) for v in box]
             entry["lm"] = {name: [round(float(kps[idx][0]), 1),
                                   round(float(kps[idx][1]), 1),
@@ -200,8 +257,10 @@ def detect_pose(video_path: str | Path, max_fps: float = MAX_ANALYSIS_FPS,
                            for name, idx in LANDMARKS.items()}
             entry["body_score"] = round(body_score, 3)
             prev_kp_box = _keypoint_box(kps, scores, width, height)
+            prev_body_score = body_score
         else:
             prev_kp_box = None
+            prev_body_score = 0.0
 
         since_det += 1
         frames.append(entry)
@@ -228,6 +287,7 @@ def detect_pose(video_path: str | Path, max_fps: float = MAX_ANALYSIS_FPS,
             "analysed_frames": n,
             "detector_runs": det_runs,
             "frames_with_person": len(with_person),
+            "frames_held_without_detection": held_frames,
             "frames_with_multiple_people": sum(1 for f in frames if f["n_people"] > 1),
             "mean_score": mean_score,
         },
@@ -255,6 +315,7 @@ def main() -> None:
     print(f"  saved {args.out}: {s['analysed_frames']} analysed frames "
           f"@ {data['analysis']['fps']} fps, {s['frames_with_person']} with a person, "
           f"{s['frames_with_multiple_people']} with >1 person, "
+          f"{s['frames_held_without_detection']} held, "
           f"{s['detector_runs']} detector runs, {s['processing_s']} s "
           f"({s['ms_per_analysed_frame']} ms/frame)")
 

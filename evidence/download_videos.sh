@@ -25,4 +25,18 @@ $YTDLP -q --ffmpeg-location "$FF" -f "bv*[height<=1280][vcodec^=avc1]/bv*[height
 $YTDLP -q --ffmpeg-location "$FF" -f "bv*[height<=720][vcodec^=avc1]/bv*[height<=720]/b" \
   -o "$OUT/unsuitable_legs_only.mp4" "https://www.youtube.com/watch?v=Uc8ZzUfS7dE"
 
+# Harder videos added after Step 5 (rep counts confirmed by eye, see
+# evidence/REPS_CHECK.md).
+get() {  # get <out name> <url>
+  $YTDLP -q --ffmpeg-location "$FF" -f "bv*[height<=1280][vcodec^=avc1]/bv*[height<=1280]/b" \
+    -o "$OUT/$1" "$2"
+}
+get facing_left_1rep.mp4            "https://www.youtube.com/watch?v=sXRmhSlDLRw"  # clean, lifter faces left
+get rack_occluded_225lb_5reps.mp4   "https://www.youtube.com/watch?v=Guijz7yhJtA"  # plate hides head+torso at the bottom
+get paused_backlit_3reps.mp4        "https://www.youtube.com/watch?v=Yb-L5XW-ZVI"  # paused reps, strong backlight, bag in view
+get rack_cluttered_80kg_5reps.mp4   "https://www.youtube.com/watch?v=8xxdbR72Tl8"  # selfie, walk-in, unrack, rack parts
+
+# Edited copies of the main video (mid-rep start, 3 s pause)
+bash evidence/make_synthetic_videos.sh
+
 ls -la "$OUT"

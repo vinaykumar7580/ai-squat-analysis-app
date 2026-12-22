@@ -46,20 +46,44 @@ source_document:
 # -----------------------------------------------------------------------------
 quality_gates:
   min_landmark_visibility:
-    value: 0.5
+    value: 0.4
     origin: implementation
-    note: "MediaPipe visibility score below this → landmark treated as not observed."
+    note: >
+      RTMPose keypoint score below this → landmark treated as estimated, not
+      observed. Points inside the tracked plate are always estimated.
+      0.5 was too strict: the clearly visible hip at the bottom of a rep
+      scored 0.43–0.6 (evidence/LANDMARK_CHECK.md).
+  min_frame_body_score:
+    value: 0.35
+    origin: implementation
+    note: "Mean score of shoulders, hips, knees and ankles below this → frame unusable (talking head scored 0.30)."
+  min_in_frame_score:
+    value: 0.25
+    origin: implementation
+    note: "Near-side shoulder, hip, knee, ankle, heel and toe must be inside the frame with at least this score, or the frame is unusable (body out of frame)."
   min_tracked_fraction_per_rep:
     value: 0.8
     origin: implementation
-    note: "At least 80% of a rep's frames must have the required landmarks observed."
+    note: "At least 80% of a rep's frames must be usable."
   side_view_max_shoulder_width_ratio:
     value: 0.35
     origin: implementation
     note: >
-      Horizontal distance between left and right shoulder divided by torso length.
-      Above this, the camera is probably facing the lifter (front/oblique view)
-      and side-view rules are not assessed.
+      Mean of the horizontal left–right shoulder and hip spreads divided by
+      torso length, taken as the median over each continuous stretch of
+      usable frames (judging single frames split one side-view set into
+      pieces when an arm crossed the body). Above this, the camera is
+      probably facing the lifter (front/oblique view). Measured: side views
+      0.07–0.23, front views 0.51–0.58 (evidence/LANDMARK_CHECK.md).
+  min_rep_depth_change:
+    value: 0.3
+    origin: implementation
+    note: >
+      Depth signal = (knee height − hip height) / thigh length: about 1 standing,
+      0 at parallel, negative with the hip below the knee. A rep needs this to
+      fall by at least 0.3 (roughly a half squat) and come back; smaller dips
+      (walk-out, re-rack) are not reps. Known limit: very shallow quarter squats
+      may not be detected as reps at all.
   bar_tracking_required_for:
     - bar_over_midfoot
     - bar_path_vertical
