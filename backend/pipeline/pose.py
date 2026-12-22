@@ -56,6 +56,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from functools import lru_cache
 from pathlib import Path
 
 import cv2
@@ -101,6 +102,7 @@ LANDMARKS = {
 BODY_IDX = [5, 6, 11, 12, 13, 14, 15, 16]  # shoulders, hips, knees, ankles
 
 
+@lru_cache(maxsize=None)        # load once per process (the API runs many jobs)
 def _load_models(detector: str):
     det_model = DET_MODELS[detector]
     for p in (det_model, POSE_MODEL):

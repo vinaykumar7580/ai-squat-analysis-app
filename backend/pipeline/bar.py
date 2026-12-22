@@ -198,7 +198,10 @@ def track_bar(video_path, pose: dict, reps: dict, progress=None, verify: bool = 
     # fixed within a segment (same camera shot), so take the median radius of
     # the best path...
     wide = {s["segment"]: (R_MIN, R_MAX) for s in segs}
-    cands = _collect(video_path, wanted, by_i, seg_of, wide)
+    # progress: pass 1 is the first half, pass 2 the second
+    p1 = (lambda d, t: progress(d, 2 * t)) if progress else None
+    p2 = (lambda d, t: progress(t + d, 2 * t)) if progress else None
+    cands = _collect(video_path, wanted, by_i, seg_of, wide, p1)
     narrow = {}
     for s in segs:
         idx, _, choice = best_path(s, cands)
@@ -210,7 +213,7 @@ def track_bar(video_path, pose: dict, reps: dict, progress=None, verify: bool = 
             narrow[s["segment"]] = (R_MIN, R_MAX)
     # ...pass 2: only circles of that size. Removes small plates behind the
     # lifter, elbows and other round things that pass 1 sometimes jumped to.
-    cands = _collect(video_path, wanted, by_i, seg_of, narrow, progress)
+    cands = _collect(video_path, wanted, by_i, seg_of, narrow, p2)
 
     frames_out, seg_out = [], []
     resid_of = {}  # analysed frame -> jitter residual (thigh lengths)
