@@ -129,7 +129,7 @@ Server settings (`backend/app/config.py`) can also be set as environment
 variables: `JOBS_DIR`, `MAX_UPLOAD_MB` (200), `MAX_DURATION_S` (180) and
 `JOB_TTL_HOURS` (24).
 
-## During the review: change a rule
+## Changing a rule
 
 1. Edit a band or a feedback line in `skill/rules.yaml`.
 2. Upload a video again, or re-judge an existing job from its saved pose and
