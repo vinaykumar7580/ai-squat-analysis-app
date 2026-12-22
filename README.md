@@ -1,0 +1,1 @@
+# ai-squat-analysis-app
