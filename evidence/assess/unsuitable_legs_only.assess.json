@@ -1,0 +1,325 @@
+{
+ "skill_version": "1.0.0",
+ "source_document": {
+  "title": "The Squat (Document_for_skill.pdf)",
+  "ref_page_range": [
+   1,
+   35
+  ],
+  "pdf_page_offset": 3,
+  "squat_style": "Low-bar back squat (ref p.2, p.13)"
+ },
+ "video": {
+  "path": "unsuitable_legs_only.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 23.976023976023978,
+  "frame_count": 942,
+  "duration_s": 39.289
+ },
+ "summary": {
+  "headline": "No rep could be assessed: 1 squat movement was seen, but none with the bottom position clearly in view.",
+  "video_issues": [
+   "part of the body (feet, knees or shoulders) out of frame (66% of the video)",
+   "no lifter detected (11% of the video)"
+  ],
+  "complete_reps": 0,
+  "partial_movements_assessed": 0,
+  "partial_movements_not_assessed": 1,
+  "rejected_movements": 0,
+  "usable_share": 0.195
+ },
+ "verdict_rule": "meets / does not meet only when the whole value ± uncertainty lies inside the band; otherwise cannot assess (borderline).",
+ "rules": [
+  {
+   "rule_id": "depth_below_parallel",
+   "name": "Squat depth — hip crease below top of the knee",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    2,
+    15,
+    33,
+    35
+   ]
+  },
+  {
+   "rule_id": "bar_over_midfoot",
+   "name": "Bar over the middle of the foot at the bottom",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    8,
+    9,
+    11,
+    22,
+    32
+   ]
+  },
+  {
+   "rule_id": "bar_path_vertical",
+   "name": "Bar travels in a vertical line",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    6,
+    10,
+    11
+   ]
+  },
+  {
+   "rule_id": "back_angle_bottom",
+   "name": "Back angle at the bottom (about 45°)",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    11,
+    22,
+    33,
+    35
+   ]
+  },
+  {
+   "rule_id": "knee_forward_of_toes",
+   "name": "Knees just a little forward of the toes at the bottom",
+   "side_view": "partial",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    17,
+    22
+   ]
+  },
+  {
+   "rule_id": "hip_drive",
+   "name": "Hip drive — hips up first, not chest up",
+   "side_view": "partial",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    1,
+    22,
+    23,
+    32,
+    35
+   ]
+  },
+  {
+   "rule_id": "heels_down",
+   "name": "Feet flat, heels down at the bottom",
+   "side_view": "partial",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    22,
+    24
+   ]
+  },
+  {
+   "rule_id": "no_pause_at_bottom",
+   "name": "No stop at the bottom — immediate turnaround",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 0,
+   "cannot_assess_reasons": {
+    "no_rep_assessed": 1
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    3,
+    16,
+    32
+   ]
+  }
+ ],
+ "reps": [],
+ "not_assessable": [
+  {
+   "rule_id": "eye_gaze_down",
+   "name": "Eyes on the floor 4–5 feet ahead, chin down",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Head landmarks are visible, but gaze direction and a 4–5 ft floor target cannot be measured reliably from pose landmarks.",
+   "self_check": "Have a partner confirm you look at a spot on the floor about 4–5 feet ahead on every rep (ref p.32–33).",
+   "ref_pages": [
+    23,
+    24,
+    26,
+    32,
+    35
+   ]
+  },
+  {
+   "rule_id": "back_flat",
+   "name": "Back held flat / in lumbar and thoracic extension",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Pose landmarks give only shoulder and hip points; spinal curvature between them is not measured.",
+   "self_check": "Lift the elbows and chest together to lock the upper back before unracking (ref p.29).",
+   "ref_pages": [
+    22,
+    29,
+    32
+   ]
+  },
+  {
+   "rule_id": "bar_position_low_bar",
+   "name": "Bar just below the spine of the scapula (low-bar)",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "The spine of the scapula is under clothing and is not a pose landmark; the bar's height on the back cannot be measured.",
+   "self_check": "Feel for the bony ridge on the shoulder blade; the bar sits just under it (ref p.29).",
+   "ref_pages": [
+    13,
+    29,
+    30,
+    35
+   ]
+  },
+  {
+   "rule_id": "stance_width_toe_angle",
+   "name": "Heels shoulder-width apart, toes out about 30°",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Stance width and toe angle are in the frontal/top plane; a side view cannot see them.",
+   "self_check": "Film from the front or look down at your feet before each set (ref p.19).",
+   "ref_pages": [
+    14,
+    19,
+    32,
+    35
+   ]
+  },
+  {
+   "rule_id": "knees_out",
+   "name": "Knees shoved out, thighs parallel to the feet",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Knee-out tracking is a frontal-plane movement; from the side the near and far knees overlap.",
+   "self_check": "Film from the front to check the knees track over the toes.",
+   "ref_pages": [
+    14,
+    22,
+    33,
+    35
+   ]
+  },
+  {
+   "rule_id": "grip_and_wrists",
+   "name": "Thumbs on top of the bar, wrists straight, elbows up",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Hands and wrists are small, often hidden behind the plates, and not reliably tracked.",
+   "self_check": null,
+   "ref_pages": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "rule_id": "rack_setup_and_unrack",
+   "name": "Rack height (mid-sternum), unrack with both feet under the bar, one step back",
+   "verdict": "cannot_assess",
+   "reason": "not_in_video_scope",
+   "reason_text": "This criterion concerns setup or programming that a single squat video does not show.",
+   "why": "Setup happens before the squat set; most videos start after the unrack. Not assessed.",
+   "self_check": null,
+   "ref_pages": [
+    26,
+    27,
+    30,
+    31,
+    35
+   ]
+  },
+  {
+   "rule_id": "breath_hold",
+   "name": "Big breath held during the rep",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Breathing is not visible in pose landmarks.",
+   "self_check": null,
+   "ref_pages": [
+    32
+   ]
+  },
+  {
+   "rule_id": "programming_sets_and_load",
+   "name": "Start with the empty bar, sets of five, conservative increments",
+   "verdict": "cannot_assess",
+   "reason": "not_in_video_scope",
+   "reason_text": "This criterion concerns setup or programming that a single squat video does not show.",
+   "why": "Programming advice concerns the whole workout, not the technique of an individual rep.",
+   "self_check": null,
+   "ref_pages": [
+    27,
+    32,
+    33
+   ]
+  }
+ ]
+}

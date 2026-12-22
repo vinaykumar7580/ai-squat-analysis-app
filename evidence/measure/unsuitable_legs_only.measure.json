@@ -1,0 +1,86 @@
+{
+ "video": {
+  "path": "unsuitable_legs_only.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 23.976023976023978,
+  "frame_count": 942,
+  "duration_s": 39.289
+ },
+ "method": {
+  "lm_sigma_thigh": 0.03,
+  "estimated_factor": 2.0,
+  "midfoot_sigma_thigh": 0.03,
+  "bar_yaw_sigma_foot": 0.1,
+  "bar_torso_sigma_deg": 6.0,
+  "heel_sys_sigma_foot": 0.12,
+  "bottom_window_s": 0.1,
+  "dwell_tol_thigh": 0.04,
+  "mc_samples": 300
+ },
+ "reps": [
+  {
+   "rep": null,
+   "partial_id": "A",
+   "complete": false,
+   "segment": 3,
+   "start_t": 26.9436,
+   "bottom_t": 26.9436,
+   "end_t": 27.5275,
+   "bottom_in_view": false,
+   "scale": {
+    "thigh_px": 293.5,
+    "foot_px": 140.7,
+    "foot_to_thigh": 0.48
+   },
+   "bar_found": false,
+   "bar_jitter_thigh": null,
+   "view": {
+    "side_view_ratio": 0.12,
+    "est_camera_angle_deg": 12.6
+   },
+   "metrics": {
+    "depth_margin": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    },
+    "back_angle": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    },
+    "knee_toe_offset": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    },
+    "heel_lift": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    },
+    "bar_midfoot_offset": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    },
+    "bar_horizontal_range": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    },
+    "early_ascent_back_angle_change": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    },
+    "bottom_dwell_seconds": {
+     "value": null,
+     "uncertainty": null,
+     "reason": "rep_incomplete"
+    }
+   }
+  }
+ ]
+}

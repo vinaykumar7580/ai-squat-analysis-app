@@ -1,0 +1,2165 @@
+{
+ "skill_version": "1.0.0",
+ "source_document": {
+  "title": "The Squat (Document_for_skill.pdf)",
+  "ref_page_range": [
+   1,
+   35
+  ],
+  "pdf_page_offset": 3,
+  "squat_style": "Low-bar back squat (ref p.2, p.13)"
+ },
+ "video": {
+  "path": "common_sample.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 25.0,
+  "frame_count": 4046,
+  "duration_s": 161.84
+ },
+ "summary": {
+  "headline": "No complete rep could be assessed; 6 partial movements had a visible bottom position, which is assessed on its own.",
+  "video_issues": [
+   "part of the body (feet, knees or shoulders) out of frame (34% of the video)",
+   "camera not side-on to the lifter (18% of the video)",
+   "more than one person in view (10% of the video)",
+   "pose not clear enough (lighting, blur or occlusion) (8% of the video)",
+   "no lifter detected (6% of the video)"
+  ],
+  "complete_reps": 0,
+  "partial_movements_assessed": 6,
+  "partial_movements_not_assessed": 2,
+  "rejected_movements": 0,
+  "usable_share": 0.192
+ },
+ "verdict_rule": "meets / does not meet only when the whole value ± uncertainty lies inside the band; otherwise cannot assess (borderline).",
+ "rules": [
+  {
+   "rule_id": "depth_below_parallel",
+   "name": "Squat depth — hip crease below top of the knee",
+   "side_view": "assessable",
+   "overall": "does_not_meet_standard",
+   "meets": 0,
+   "does_not_meet": 3,
+   "cannot_assess": 3,
+   "cannot_assess_reasons": {
+    "borderline": 3
+   },
+   "failed_reps": [
+    "partial C",
+    "partial D",
+    "partial E"
+   ],
+   "fail_labels": [
+    "above_parallel"
+   ],
+   "ref_pages": [
+    2,
+    15,
+    33,
+    35
+   ]
+  },
+  {
+   "rule_id": "bar_over_midfoot",
+   "name": "Bar over the middle of the foot at the bottom",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 6,
+   "cannot_assess_reasons": {
+    "bar_not_tracked": 6
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    8,
+    9,
+    11,
+    22,
+    32
+   ]
+  },
+  {
+   "rule_id": "bar_path_vertical",
+   "name": "Bar travels in a vertical line",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 6,
+   "cannot_assess_reasons": {
+    "rep_incomplete": 6
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    6,
+    10,
+    11
+   ]
+  },
+  {
+   "rule_id": "back_angle_bottom",
+   "name": "Back angle at the bottom (about 45°)",
+   "side_view": "assessable",
+   "overall": "meets_where_assessed",
+   "meets": 2,
+   "does_not_meet": 0,
+   "cannot_assess": 4,
+   "cannot_assess_reasons": {
+    "borderline": 4
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    11,
+    22,
+    33,
+    35
+   ]
+  },
+  {
+   "rule_id": "knee_forward_of_toes",
+   "name": "Knees just a little forward of the toes at the bottom",
+   "side_view": "partial",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 6,
+   "cannot_assess_reasons": {
+    "borderline": 6
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    17,
+    22
+   ]
+  },
+  {
+   "rule_id": "hip_drive",
+   "name": "Hip drive — hips up first, not chest up",
+   "side_view": "partial",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 6,
+   "cannot_assess_reasons": {
+    "rep_incomplete": 6
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    1,
+    22,
+    23,
+    32,
+    35
+   ]
+  },
+  {
+   "rule_id": "heels_down",
+   "name": "Feet flat, heels down at the bottom",
+   "side_view": "partial",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 6,
+   "cannot_assess_reasons": {
+    "rep_incomplete": 6
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    22,
+    24
+   ]
+  },
+  {
+   "rule_id": "no_pause_at_bottom",
+   "name": "No stop at the bottom — immediate turnaround",
+   "side_view": "assessable",
+   "overall": "cannot_assess",
+   "meets": 0,
+   "does_not_meet": 0,
+   "cannot_assess": 6,
+   "cannot_assess_reasons": {
+    "rep_incomplete": 6
+   },
+   "failed_reps": [],
+   "fail_labels": [],
+   "ref_pages": [
+    3,
+    16,
+    32
+   ]
+  }
+ ],
+ "reps": [
+  {
+   "rep": null,
+   "partial_id": "B",
+   "complete": false,
+   "start_t": 80.8,
+   "bottom_t": 88.48,
+   "end_t": 88.72,
+   "bottom_in_view": true,
+   "bar_found": false,
+   "view": {
+    "side_view_ratio": 0.116,
+    "est_camera_angle_deg": 12.1
+   },
+   "notes": [
+    "Partial movement (the video cuts in or out during the rep): only the bottom position is assessed."
+   ],
+   "verdicts": [
+    {
+     "rule_id": "depth_below_parallel",
+     "name": "Squat depth — hip crease below top of the knee",
+     "category": "depth",
+     "side_view": "assessable",
+     "standard": "At the bottom of each rep the hip joint (crease) must be lower than the top of the kneecap.",
+     "phase": "bottom",
+     "timestamp_s": 88.48,
+     "time_range_s": [
+      88.4,
+      88.56
+     ],
+     "ref_pages": [
+      2,
+      15,
+      33,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": "above_parallel",
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "depth_margin",
+      "value": -0.188,
+      "uncertainty": 0.04,
+      "interval": [
+       -0.228,
+       -0.148
+      ],
+      "unit": "thigh lengths",
+      "unit_definition": "thigh lengths; positive = hip landmark BELOW knee landmark",
+      "text": "-0.19 ± 0.04 thigh lengths",
+      "method": null,
+      "inputs": {
+       "hip": "observed",
+       "knee": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "≥ 0.02 thigh lengths",
+      "fails": {
+       "above_parallel": "≤ -0.15 thigh lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "Leaning towards 'above_parallel', but within measurement error of the boundary."
+     ]
+    },
+    {
+     "rule_id": "bar_over_midfoot",
+     "name": "Bar over the middle of the foot at the bottom",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "At the bottom of the rep the bar is vertically over the midfoot (halfway between heel and toe).",
+     "phase": "bottom",
+     "timestamp_s": 88.48,
+     "time_range_s": null,
+     "ref_pages": [
+      8,
+      9,
+      11,
+      22,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "bar_not_tracked",
+     "reason_text": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_path_vertical",
+     "name": "Bar travels in a vertical line",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "Across the whole rep, the bar moves up and down in a straight vertical line with minimal forward/back drift.",
+     "phase": "full_rep",
+     "timestamp_s": 80.8,
+     "time_range_s": [
+      80.8,
+      88.72
+     ],
+     "ref_pages": [
+      6,
+      10,
+      11
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "back_angle_bottom",
+     "name": "Back angle at the bottom (about 45°)",
+     "category": "posture",
+     "side_view": "assessable",
+     "standard": "At the bottom, the torso is inclined at about 45° to the floor — neither vertical nor horizontal.",
+     "phase": "bottom",
+     "timestamp_s": 88.48,
+     "time_range_s": [
+      88.4,
+      88.56
+     ],
+     "ref_pages": [
+      11,
+      22,
+      33,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "back_angle",
+      "value": 57.605,
+      "uncertainty": 2.102,
+      "interval": [
+       55.503,
+       59.707
+      ],
+      "unit": "°",
+      "unit_definition": "degrees between the shoulder–hip line and horizontal (0 = horizontal, 90 = vertical)",
+      "text": "58 ± 2 °",
+      "method": "hip_to_shoulder",
+      "inputs": {
+       "shoulder": "observed",
+       "hip": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "33 to 57 °",
+      "fails": {
+       "too_vertical": "≥ 65 °",
+       "too_horizontal": "≤ 25 °"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "knee_forward_of_toes",
+     "name": "Knees just a little forward of the toes at the bottom",
+     "category": "posture",
+     "side_view": "partial",
+     "standard": "At the bottom the knees are only slightly in front of the toes.",
+     "phase": "bottom",
+     "timestamp_s": 88.48,
+     "time_range_s": [
+      88.4,
+      88.56
+     ],
+     "ref_pages": [
+      17,
+      22
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "knee_toe_offset",
+      "value": -0.096,
+      "uncertainty": 0.069,
+      "interval": [
+       -0.165,
+       -0.027
+      ],
+      "unit": "foot lengths",
+      "unit_definition": "foot lengths; positive = knee FORWARD of the toe tip",
+      "text": "-0.10 ± 0.07 foot lengths",
+      "method": null,
+      "inputs": {
+       "knee": "observed",
+       "big_toe": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread"
+     },
+     "bands": {
+      "meets": "-0.05 to 0.35 foot lengths",
+      "fails": {
+       "knees_far_forward": "≥ 0.6 foot lengths",
+       "knees_behind_toes": "≤ -0.2 foot lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+     ]
+    },
+    {
+     "rule_id": "hip_drive",
+     "name": "Hip drive — hips up first, not chest up",
+     "category": "hip_drive",
+     "side_view": "partial",
+     "standard": "Out of the bottom, the hips drive straight up while the back angle is held; the chest does not lift first.",
+     "phase": "early_ascent",
+     "timestamp_s": 88.48,
+     "time_range_s": null,
+     "ref_pages": [
+      1,
+      22,
+      23,
+      32,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+     ]
+    },
+    {
+     "rule_id": "heels_down",
+     "name": "Feet flat, heels down at the bottom",
+     "category": "balance",
+     "side_view": "partial",
+     "standard": "Heels stay on the floor throughout; the feet stay flat.",
+     "phase": "bottom",
+     "timestamp_s": 88.48,
+     "time_range_s": null,
+     "ref_pages": [
+      22,
+      24
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+     ]
+    },
+    {
+     "rule_id": "no_pause_at_bottom",
+     "name": "No stop at the bottom — immediate turnaround",
+     "category": "hip_drive",
+     "side_view": "assessable",
+     "standard": "The lifter reverses at the bottom without stopping, using the stretch reflex.",
+     "phase": "bottom",
+     "timestamp_s": 88.48,
+     "time_range_s": null,
+     "ref_pages": [
+      3,
+      16,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    }
+   ],
+   "counts": {
+    "meets_standard": 0,
+    "does_not_meet_standard": 0,
+    "cannot_assess": 8
+   }
+  },
+  {
+   "rep": null,
+   "partial_id": "C",
+   "complete": false,
+   "start_t": 93.04,
+   "bottom_t": 93.92,
+   "end_t": 96.08,
+   "bottom_in_view": true,
+   "bar_found": false,
+   "view": {
+    "side_view_ratio": 0.131,
+    "est_camera_angle_deg": 13.7
+   },
+   "notes": [
+    "Partial movement (the video cuts in or out during the rep): only the bottom position is assessed."
+   ],
+   "verdicts": [
+    {
+     "rule_id": "depth_below_parallel",
+     "name": "Squat depth — hip crease below top of the knee",
+     "category": "depth",
+     "side_view": "assessable",
+     "standard": "At the bottom of each rep the hip joint (crease) must be lower than the top of the kneecap.",
+     "phase": "bottom",
+     "timestamp_s": 93.92,
+     "time_range_s": [
+      93.84,
+      94.0
+     ],
+     "ref_pages": [
+      2,
+      15,
+      33,
+      35
+     ],
+     "verdict": "does_not_meet_standard",
+     "label": "above_parallel",
+     "leaning": null,
+     "reason": null,
+     "reason_text": null,
+     "measurement": {
+      "metric": "depth_margin",
+      "value": -0.245,
+      "uncertainty": 0.044,
+      "interval": [
+       -0.289,
+       -0.201
+      ],
+      "unit": "thigh lengths",
+      "unit_definition": "thigh lengths; positive = hip landmark BELOW knee landmark",
+      "text": "-0.24 ± 0.04 thigh lengths",
+      "method": null,
+      "inputs": {
+       "hip": "observed",
+       "knee": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "≥ 0.02 thigh lengths",
+      "fails": {
+       "above_parallel": "≤ -0.15 thigh lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_over_midfoot",
+     "name": "Bar over the middle of the foot at the bottom",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "At the bottom of the rep the bar is vertically over the midfoot (halfway between heel and toe).",
+     "phase": "bottom",
+     "timestamp_s": 93.92,
+     "time_range_s": null,
+     "ref_pages": [
+      8,
+      9,
+      11,
+      22,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "bar_not_tracked",
+     "reason_text": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_path_vertical",
+     "name": "Bar travels in a vertical line",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "Across the whole rep, the bar moves up and down in a straight vertical line with minimal forward/back drift.",
+     "phase": "full_rep",
+     "timestamp_s": 93.04,
+     "time_range_s": [
+      93.04,
+      96.08
+     ],
+     "ref_pages": [
+      6,
+      10,
+      11
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "back_angle_bottom",
+     "name": "Back angle at the bottom (about 45°)",
+     "category": "posture",
+     "side_view": "assessable",
+     "standard": "At the bottom, the torso is inclined at about 45° to the floor — neither vertical nor horizontal.",
+     "phase": "bottom",
+     "timestamp_s": 93.92,
+     "time_range_s": [
+      93.84,
+      94.0
+     ],
+     "ref_pages": [
+      11,
+      22,
+      33,
+      35
+     ],
+     "verdict": "meets_standard",
+     "label": "meets",
+     "leaning": null,
+     "reason": null,
+     "reason_text": null,
+     "measurement": {
+      "metric": "back_angle",
+      "value": 54.704,
+      "uncertainty": 2.036,
+      "interval": [
+       52.668,
+       56.74
+      ],
+      "unit": "°",
+      "unit_definition": "degrees between the shoulder–hip line and horizontal (0 = horizontal, 90 = vertical)",
+      "text": "55 ± 2 °",
+      "method": "hip_to_shoulder",
+      "inputs": {
+       "shoulder": "observed",
+       "hip": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "33 to 57 °",
+      "fails": {
+       "too_vertical": "≥ 65 °",
+       "too_horizontal": "≤ 25 °"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22).",
+     "caveats": []
+    },
+    {
+     "rule_id": "knee_forward_of_toes",
+     "name": "Knees just a little forward of the toes at the bottom",
+     "category": "posture",
+     "side_view": "partial",
+     "standard": "At the bottom the knees are only slightly in front of the toes.",
+     "phase": "bottom",
+     "timestamp_s": 93.92,
+     "time_range_s": [
+      93.84,
+      94.0
+     ],
+     "ref_pages": [
+      17,
+      22
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "knee_toe_offset",
+      "value": -0.122,
+      "uncertainty": 0.069,
+      "interval": [
+       -0.191,
+       -0.053
+      ],
+      "unit": "foot lengths",
+      "unit_definition": "foot lengths; positive = knee FORWARD of the toe tip",
+      "text": "-0.12 ± 0.07 foot lengths",
+      "method": null,
+      "inputs": {
+       "knee": "observed",
+       "big_toe": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread"
+     },
+     "bands": {
+      "meets": "-0.05 to 0.35 foot lengths",
+      "fails": {
+       "knees_far_forward": "≥ 0.6 foot lengths",
+       "knees_behind_toes": "≤ -0.2 foot lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+     ]
+    },
+    {
+     "rule_id": "hip_drive",
+     "name": "Hip drive — hips up first, not chest up",
+     "category": "hip_drive",
+     "side_view": "partial",
+     "standard": "Out of the bottom, the hips drive straight up while the back angle is held; the chest does not lift first.",
+     "phase": "early_ascent",
+     "timestamp_s": 93.92,
+     "time_range_s": null,
+     "ref_pages": [
+      1,
+      22,
+      23,
+      32,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+     ]
+    },
+    {
+     "rule_id": "heels_down",
+     "name": "Feet flat, heels down at the bottom",
+     "category": "balance",
+     "side_view": "partial",
+     "standard": "Heels stay on the floor throughout; the feet stay flat.",
+     "phase": "bottom",
+     "timestamp_s": 93.92,
+     "time_range_s": null,
+     "ref_pages": [
+      22,
+      24
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+     ]
+    },
+    {
+     "rule_id": "no_pause_at_bottom",
+     "name": "No stop at the bottom — immediate turnaround",
+     "category": "hip_drive",
+     "side_view": "assessable",
+     "standard": "The lifter reverses at the bottom without stopping, using the stretch reflex.",
+     "phase": "bottom",
+     "timestamp_s": 93.92,
+     "time_range_s": null,
+     "ref_pages": [
+      3,
+      16,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    }
+   ],
+   "counts": {
+    "meets_standard": 1,
+    "does_not_meet_standard": 1,
+    "cannot_assess": 6
+   }
+  },
+  {
+   "rep": null,
+   "partial_id": "D",
+   "complete": false,
+   "start_t": 128.16,
+   "bottom_t": 129.28,
+   "end_t": 130.8,
+   "bottom_in_view": true,
+   "bar_found": false,
+   "view": {
+    "side_view_ratio": 0.087,
+    "est_camera_angle_deg": 9.1
+   },
+   "notes": [
+    "Partial movement (the video cuts in or out during the rep): only the bottom position is assessed."
+   ],
+   "verdicts": [
+    {
+     "rule_id": "depth_below_parallel",
+     "name": "Squat depth — hip crease below top of the knee",
+     "category": "depth",
+     "side_view": "assessable",
+     "standard": "At the bottom of each rep the hip joint (crease) must be lower than the top of the kneecap.",
+     "phase": "bottom",
+     "timestamp_s": 129.28,
+     "time_range_s": [
+      129.2,
+      129.36
+     ],
+     "ref_pages": [
+      2,
+      15,
+      33,
+      35
+     ],
+     "verdict": "does_not_meet_standard",
+     "label": "above_parallel",
+     "leaning": null,
+     "reason": null,
+     "reason_text": null,
+     "measurement": {
+      "metric": "depth_margin",
+      "value": -0.247,
+      "uncertainty": 0.043,
+      "interval": [
+       -0.29,
+       -0.204
+      ],
+      "unit": "thigh lengths",
+      "unit_definition": "thigh lengths; positive = hip landmark BELOW knee landmark",
+      "text": "-0.25 ± 0.04 thigh lengths",
+      "method": null,
+      "inputs": {
+       "hip": "observed",
+       "knee": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "≥ 0.02 thigh lengths",
+      "fails": {
+       "above_parallel": "≤ -0.15 thigh lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_over_midfoot",
+     "name": "Bar over the middle of the foot at the bottom",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "At the bottom of the rep the bar is vertically over the midfoot (halfway between heel and toe).",
+     "phase": "bottom",
+     "timestamp_s": 129.28,
+     "time_range_s": null,
+     "ref_pages": [
+      8,
+      9,
+      11,
+      22,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "bar_not_tracked",
+     "reason_text": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_path_vertical",
+     "name": "Bar travels in a vertical line",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "Across the whole rep, the bar moves up and down in a straight vertical line with minimal forward/back drift.",
+     "phase": "full_rep",
+     "timestamp_s": 128.16,
+     "time_range_s": [
+      128.16,
+      130.8
+     ],
+     "ref_pages": [
+      6,
+      10,
+      11
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "back_angle_bottom",
+     "name": "Back angle at the bottom (about 45°)",
+     "category": "posture",
+     "side_view": "assessable",
+     "standard": "At the bottom, the torso is inclined at about 45° to the floor — neither vertical nor horizontal.",
+     "phase": "bottom",
+     "timestamp_s": 129.28,
+     "time_range_s": [
+      129.2,
+      129.36
+     ],
+     "ref_pages": [
+      11,
+      22,
+      33,
+      35
+     ],
+     "verdict": "meets_standard",
+     "label": "meets",
+     "leaning": null,
+     "reason": null,
+     "reason_text": null,
+     "measurement": {
+      "metric": "back_angle",
+      "value": 55.029,
+      "uncertainty": 1.867,
+      "interval": [
+       53.162,
+       56.896
+      ],
+      "unit": "°",
+      "unit_definition": "degrees between the shoulder–hip line and horizontal (0 = horizontal, 90 = vertical)",
+      "text": "55 ± 2 °",
+      "method": "hip_to_shoulder",
+      "inputs": {
+       "shoulder": "observed",
+       "hip": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "33 to 57 °",
+      "fails": {
+       "too_vertical": "≥ 65 °",
+       "too_horizontal": "≤ 25 °"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22).",
+     "caveats": []
+    },
+    {
+     "rule_id": "knee_forward_of_toes",
+     "name": "Knees just a little forward of the toes at the bottom",
+     "category": "posture",
+     "side_view": "partial",
+     "standard": "At the bottom the knees are only slightly in front of the toes.",
+     "phase": "bottom",
+     "timestamp_s": 129.28,
+     "time_range_s": [
+      129.2,
+      129.36
+     ],
+     "ref_pages": [
+      17,
+      22
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "knee_toe_offset",
+      "value": -0.122,
+      "uncertainty": 0.116,
+      "interval": [
+       -0.238,
+       -0.006
+      ],
+      "unit": "foot lengths",
+      "unit_definition": "foot lengths; positive = knee FORWARD of the toe tip",
+      "text": "-0.12 ± 0.12 foot lengths",
+      "method": null,
+      "inputs": {
+       "knee": "observed",
+       "big_toe": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread"
+     },
+     "bands": {
+      "meets": "-0.05 to 0.35 foot lengths",
+      "fails": {
+       "knees_far_forward": "≥ 0.6 foot lengths",
+       "knees_behind_toes": "≤ -0.2 foot lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+     ]
+    },
+    {
+     "rule_id": "hip_drive",
+     "name": "Hip drive — hips up first, not chest up",
+     "category": "hip_drive",
+     "side_view": "partial",
+     "standard": "Out of the bottom, the hips drive straight up while the back angle is held; the chest does not lift first.",
+     "phase": "early_ascent",
+     "timestamp_s": 129.28,
+     "time_range_s": null,
+     "ref_pages": [
+      1,
+      22,
+      23,
+      32,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+     ]
+    },
+    {
+     "rule_id": "heels_down",
+     "name": "Feet flat, heels down at the bottom",
+     "category": "balance",
+     "side_view": "partial",
+     "standard": "Heels stay on the floor throughout; the feet stay flat.",
+     "phase": "bottom",
+     "timestamp_s": 129.28,
+     "time_range_s": null,
+     "ref_pages": [
+      22,
+      24
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+     ]
+    },
+    {
+     "rule_id": "no_pause_at_bottom",
+     "name": "No stop at the bottom — immediate turnaround",
+     "category": "hip_drive",
+     "side_view": "assessable",
+     "standard": "The lifter reverses at the bottom without stopping, using the stretch reflex.",
+     "phase": "bottom",
+     "timestamp_s": 129.28,
+     "time_range_s": null,
+     "ref_pages": [
+      3,
+      16,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    }
+   ],
+   "counts": {
+    "meets_standard": 1,
+    "does_not_meet_standard": 1,
+    "cannot_assess": 6
+   }
+  },
+  {
+   "rep": null,
+   "partial_id": "E",
+   "complete": false,
+   "start_t": 133.36,
+   "bottom_t": 133.76,
+   "end_t": 134.16,
+   "bottom_in_view": true,
+   "bar_found": false,
+   "view": {
+    "side_view_ratio": 0.115,
+    "est_camera_angle_deg": 12.1
+   },
+   "notes": [
+    "Partial movement (the video cuts in or out during the rep): only the bottom position is assessed."
+   ],
+   "verdicts": [
+    {
+     "rule_id": "depth_below_parallel",
+     "name": "Squat depth — hip crease below top of the knee",
+     "category": "depth",
+     "side_view": "assessable",
+     "standard": "At the bottom of each rep the hip joint (crease) must be lower than the top of the kneecap.",
+     "phase": "bottom",
+     "timestamp_s": 133.76,
+     "time_range_s": [
+      133.68,
+      133.84
+     ],
+     "ref_pages": [
+      2,
+      15,
+      33,
+      35
+     ],
+     "verdict": "does_not_meet_standard",
+     "label": "above_parallel",
+     "leaning": null,
+     "reason": null,
+     "reason_text": null,
+     "measurement": {
+      "metric": "depth_margin",
+      "value": -0.271,
+      "uncertainty": 0.093,
+      "interval": [
+       -0.364,
+       -0.178
+      ],
+      "unit": "thigh lengths",
+      "unit_definition": "thigh lengths; positive = hip landmark BELOW knee landmark",
+      "text": "-0.27 ± 0.09 thigh lengths",
+      "method": null,
+      "inputs": {
+       "hip": "observed",
+       "knee": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "≥ 0.02 thigh lengths",
+      "fails": {
+       "above_parallel": "≤ -0.15 thigh lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_over_midfoot",
+     "name": "Bar over the middle of the foot at the bottom",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "At the bottom of the rep the bar is vertically over the midfoot (halfway between heel and toe).",
+     "phase": "bottom",
+     "timestamp_s": 133.76,
+     "time_range_s": null,
+     "ref_pages": [
+      8,
+      9,
+      11,
+      22,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "bar_not_tracked",
+     "reason_text": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_path_vertical",
+     "name": "Bar travels in a vertical line",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "Across the whole rep, the bar moves up and down in a straight vertical line with minimal forward/back drift.",
+     "phase": "full_rep",
+     "timestamp_s": 133.36,
+     "time_range_s": [
+      133.36,
+      134.16
+     ],
+     "ref_pages": [
+      6,
+      10,
+      11
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "back_angle_bottom",
+     "name": "Back angle at the bottom (about 45°)",
+     "category": "posture",
+     "side_view": "assessable",
+     "standard": "At the bottom, the torso is inclined at about 45° to the floor — neither vertical nor horizontal.",
+     "phase": "bottom",
+     "timestamp_s": 133.76,
+     "time_range_s": [
+      133.68,
+      133.84
+     ],
+     "ref_pages": [
+      11,
+      22,
+      33,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": "meets",
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "back_angle",
+      "value": 56.169,
+      "uncertainty": 5.353,
+      "interval": [
+       50.816,
+       61.522
+      ],
+      "unit": "°",
+      "unit_definition": "degrees between the shoulder–hip line and horizontal (0 = horizontal, 90 = vertical)",
+      "text": "56 ± 5 °",
+      "method": "hip_to_shoulder",
+      "inputs": {
+       "shoulder": "observed",
+       "hip": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "33 to 57 °",
+      "fails": {
+       "too_vertical": "≥ 65 °",
+       "too_horizontal": "≤ 25 °"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "knee_forward_of_toes",
+     "name": "Knees just a little forward of the toes at the bottom",
+     "category": "posture",
+     "side_view": "partial",
+     "standard": "At the bottom the knees are only slightly in front of the toes.",
+     "phase": "bottom",
+     "timestamp_s": 133.76,
+     "time_range_s": [
+      133.68,
+      133.84
+     ],
+     "ref_pages": [
+      17,
+      22
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "knee_toe_offset",
+      "value": -0.116,
+      "uncertainty": 0.08,
+      "interval": [
+       -0.196,
+       -0.036
+      ],
+      "unit": "foot lengths",
+      "unit_definition": "foot lengths; positive = knee FORWARD of the toe tip",
+      "text": "-0.12 ± 0.08 foot lengths",
+      "method": null,
+      "inputs": {
+       "knee": "observed",
+       "big_toe": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread"
+     },
+     "bands": {
+      "meets": "-0.05 to 0.35 foot lengths",
+      "fails": {
+       "knees_far_forward": "≥ 0.6 foot lengths",
+       "knees_behind_toes": "≤ -0.2 foot lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+     ]
+    },
+    {
+     "rule_id": "hip_drive",
+     "name": "Hip drive — hips up first, not chest up",
+     "category": "hip_drive",
+     "side_view": "partial",
+     "standard": "Out of the bottom, the hips drive straight up while the back angle is held; the chest does not lift first.",
+     "phase": "early_ascent",
+     "timestamp_s": 133.76,
+     "time_range_s": null,
+     "ref_pages": [
+      1,
+      22,
+      23,
+      32,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+     ]
+    },
+    {
+     "rule_id": "heels_down",
+     "name": "Feet flat, heels down at the bottom",
+     "category": "balance",
+     "side_view": "partial",
+     "standard": "Heels stay on the floor throughout; the feet stay flat.",
+     "phase": "bottom",
+     "timestamp_s": 133.76,
+     "time_range_s": null,
+     "ref_pages": [
+      22,
+      24
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+     ]
+    },
+    {
+     "rule_id": "no_pause_at_bottom",
+     "name": "No stop at the bottom — immediate turnaround",
+     "category": "hip_drive",
+     "side_view": "assessable",
+     "standard": "The lifter reverses at the bottom without stopping, using the stretch reflex.",
+     "phase": "bottom",
+     "timestamp_s": 133.76,
+     "time_range_s": null,
+     "ref_pages": [
+      3,
+      16,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    }
+   ],
+   "counts": {
+    "meets_standard": 0,
+    "does_not_meet_standard": 1,
+    "cannot_assess": 7
+   }
+  },
+  {
+   "rep": null,
+   "partial_id": "F",
+   "complete": false,
+   "start_t": 134.32,
+   "bottom_t": 134.72,
+   "end_t": 135.12,
+   "bottom_in_view": true,
+   "bar_found": false,
+   "view": {
+    "side_view_ratio": 0.148,
+    "est_camera_angle_deg": 15.7
+   },
+   "notes": [
+    "Partial movement (the video cuts in or out during the rep): only the bottom position is assessed."
+   ],
+   "verdicts": [
+    {
+     "rule_id": "depth_below_parallel",
+     "name": "Squat depth — hip crease below top of the knee",
+     "category": "depth",
+     "side_view": "assessable",
+     "standard": "At the bottom of each rep the hip joint (crease) must be lower than the top of the kneecap.",
+     "phase": "bottom",
+     "timestamp_s": 134.72,
+     "time_range_s": [
+      134.64,
+      134.8
+     ],
+     "ref_pages": [
+      2,
+      15,
+      33,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": "above_parallel",
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "depth_margin",
+      "value": -0.232,
+      "uncertainty": 0.098,
+      "interval": [
+       -0.33,
+       -0.134
+      ],
+      "unit": "thigh lengths",
+      "unit_definition": "thigh lengths; positive = hip landmark BELOW knee landmark",
+      "text": "-0.23 ± 0.10 thigh lengths",
+      "method": null,
+      "inputs": {
+       "hip": "observed",
+       "knee": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "≥ 0.02 thigh lengths",
+      "fails": {
+       "above_parallel": "≤ -0.15 thigh lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "Leaning towards 'above_parallel', but within measurement error of the boundary."
+     ]
+    },
+    {
+     "rule_id": "bar_over_midfoot",
+     "name": "Bar over the middle of the foot at the bottom",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "At the bottom of the rep the bar is vertically over the midfoot (halfway between heel and toe).",
+     "phase": "bottom",
+     "timestamp_s": 134.72,
+     "time_range_s": null,
+     "ref_pages": [
+      8,
+      9,
+      11,
+      22,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "bar_not_tracked",
+     "reason_text": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_path_vertical",
+     "name": "Bar travels in a vertical line",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "Across the whole rep, the bar moves up and down in a straight vertical line with minimal forward/back drift.",
+     "phase": "full_rep",
+     "timestamp_s": 134.32,
+     "time_range_s": [
+      134.32,
+      135.12
+     ],
+     "ref_pages": [
+      6,
+      10,
+      11
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "back_angle_bottom",
+     "name": "Back angle at the bottom (about 45°)",
+     "category": "posture",
+     "side_view": "assessable",
+     "standard": "At the bottom, the torso is inclined at about 45° to the floor — neither vertical nor horizontal.",
+     "phase": "bottom",
+     "timestamp_s": 134.72,
+     "time_range_s": [
+      134.64,
+      134.8
+     ],
+     "ref_pages": [
+      11,
+      22,
+      33,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": "meets",
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "back_angle",
+      "value": 54.529,
+      "uncertainty": 5.32,
+      "interval": [
+       49.209,
+       59.849
+      ],
+      "unit": "°",
+      "unit_definition": "degrees between the shoulder–hip line and horizontal (0 = horizontal, 90 = vertical)",
+      "text": "55 ± 5 °",
+      "method": "hip_to_shoulder",
+      "inputs": {
+       "shoulder": "observed",
+       "hip": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "33 to 57 °",
+      "fails": {
+       "too_vertical": "≥ 65 °",
+       "too_horizontal": "≤ 25 °"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "knee_forward_of_toes",
+     "name": "Knees just a little forward of the toes at the bottom",
+     "category": "posture",
+     "side_view": "partial",
+     "standard": "At the bottom the knees are only slightly in front of the toes.",
+     "phase": "bottom",
+     "timestamp_s": 134.72,
+     "time_range_s": [
+      134.64,
+      134.8
+     ],
+     "ref_pages": [
+      17,
+      22
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "knee_toe_offset",
+      "value": -0.095,
+      "uncertainty": 0.077,
+      "interval": [
+       -0.172,
+       -0.018
+      ],
+      "unit": "foot lengths",
+      "unit_definition": "foot lengths; positive = knee FORWARD of the toe tip",
+      "text": "-0.10 ± 0.08 foot lengths",
+      "method": null,
+      "inputs": {
+       "knee": "observed",
+       "big_toe": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread"
+     },
+     "bands": {
+      "meets": "-0.05 to 0.35 foot lengths",
+      "fails": {
+       "knees_far_forward": "≥ 0.6 foot lengths",
+       "knees_behind_toes": "≤ -0.2 foot lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+     ]
+    },
+    {
+     "rule_id": "hip_drive",
+     "name": "Hip drive — hips up first, not chest up",
+     "category": "hip_drive",
+     "side_view": "partial",
+     "standard": "Out of the bottom, the hips drive straight up while the back angle is held; the chest does not lift first.",
+     "phase": "early_ascent",
+     "timestamp_s": 134.72,
+     "time_range_s": null,
+     "ref_pages": [
+      1,
+      22,
+      23,
+      32,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+     ]
+    },
+    {
+     "rule_id": "heels_down",
+     "name": "Feet flat, heels down at the bottom",
+     "category": "balance",
+     "side_view": "partial",
+     "standard": "Heels stay on the floor throughout; the feet stay flat.",
+     "phase": "bottom",
+     "timestamp_s": 134.72,
+     "time_range_s": null,
+     "ref_pages": [
+      22,
+      24
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+     ]
+    },
+    {
+     "rule_id": "no_pause_at_bottom",
+     "name": "No stop at the bottom — immediate turnaround",
+     "category": "hip_drive",
+     "side_view": "assessable",
+     "standard": "The lifter reverses at the bottom without stopping, using the stretch reflex.",
+     "phase": "bottom",
+     "timestamp_s": 134.72,
+     "time_range_s": null,
+     "ref_pages": [
+      3,
+      16,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    }
+   ],
+   "counts": {
+    "meets_standard": 0,
+    "does_not_meet_standard": 0,
+    "cannot_assess": 8
+   }
+  },
+  {
+   "rep": null,
+   "partial_id": "G",
+   "complete": false,
+   "start_t": 135.28,
+   "bottom_t": 135.68,
+   "end_t": 136.08,
+   "bottom_in_view": true,
+   "bar_found": false,
+   "view": {
+    "side_view_ratio": 0.142,
+    "est_camera_angle_deg": 14.9
+   },
+   "notes": [
+    "Partial movement (the video cuts in or out during the rep): only the bottom position is assessed."
+   ],
+   "verdicts": [
+    {
+     "rule_id": "depth_below_parallel",
+     "name": "Squat depth — hip crease below top of the knee",
+     "category": "depth",
+     "side_view": "assessable",
+     "standard": "At the bottom of each rep the hip joint (crease) must be lower than the top of the kneecap.",
+     "phase": "bottom",
+     "timestamp_s": 135.68,
+     "time_range_s": [
+      135.6,
+      135.76
+     ],
+     "ref_pages": [
+      2,
+      15,
+      33,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": "above_parallel",
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "depth_margin",
+      "value": -0.169,
+      "uncertainty": 0.092,
+      "interval": [
+       -0.261,
+       -0.077
+      ],
+      "unit": "thigh lengths",
+      "unit_definition": "thigh lengths; positive = hip landmark BELOW knee landmark",
+      "text": "-0.17 ± 0.09 thigh lengths",
+      "method": null,
+      "inputs": {
+       "hip": "observed",
+       "knee": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "≥ 0.02 thigh lengths",
+      "fails": {
+       "above_parallel": "≤ -0.15 thigh lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "Leaning towards 'above_parallel', but within measurement error of the boundary."
+     ]
+    },
+    {
+     "rule_id": "bar_over_midfoot",
+     "name": "Bar over the middle of the foot at the bottom",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "At the bottom of the rep the bar is vertically over the midfoot (halfway between heel and toe).",
+     "phase": "bottom",
+     "timestamp_s": 135.68,
+     "time_range_s": null,
+     "ref_pages": [
+      8,
+      9,
+      11,
+      22,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "bar_not_tracked",
+     "reason_text": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "bar_path_vertical",
+     "name": "Bar travels in a vertical line",
+     "category": "balance",
+     "side_view": "assessable",
+     "standard": "Across the whole rep, the bar moves up and down in a straight vertical line with minimal forward/back drift.",
+     "phase": "full_rep",
+     "timestamp_s": 135.28,
+     "time_range_s": [
+      135.28,
+      136.08
+     ],
+     "ref_pages": [
+      6,
+      10,
+      11
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "back_angle_bottom",
+     "name": "Back angle at the bottom (about 45°)",
+     "category": "posture",
+     "side_view": "assessable",
+     "standard": "At the bottom, the torso is inclined at about 45° to the floor — neither vertical nor horizontal.",
+     "phase": "bottom",
+     "timestamp_s": 135.68,
+     "time_range_s": [
+      135.6,
+      135.76
+     ],
+     "ref_pages": [
+      11,
+      22,
+      33,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": "meets",
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "back_angle",
+      "value": 55.308,
+      "uncertainty": 5.681,
+      "interval": [
+       49.627,
+       60.989
+      ],
+      "unit": "°",
+      "unit_definition": "degrees between the shoulder–hip line and horizontal (0 = horizontal, 90 = vertical)",
+      "text": "55 ± 6 °",
+      "method": "hip_to_shoulder",
+      "inputs": {
+       "shoulder": "observed",
+       "hip": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread; camera angle off a true side view"
+     },
+     "bands": {
+      "meets": "33 to 57 °",
+      "fails": {
+       "too_vertical": "≥ 65 °",
+       "too_horizontal": "≤ 25 °"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": []
+    },
+    {
+     "rule_id": "knee_forward_of_toes",
+     "name": "Knees just a little forward of the toes at the bottom",
+     "category": "posture",
+     "side_view": "partial",
+     "standard": "At the bottom the knees are only slightly in front of the toes.",
+     "phase": "bottom",
+     "timestamp_s": 135.68,
+     "time_range_s": [
+      135.6,
+      135.76
+     ],
+     "ref_pages": [
+      17,
+      22
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "borderline",
+     "reason_text": "Measurement falls between the meets and fails bands — too close to call given landmark error.",
+     "measurement": {
+      "metric": "knee_toe_offset",
+      "value": -0.099,
+      "uncertainty": 0.079,
+      "interval": [
+       -0.178,
+       -0.02
+      ],
+      "unit": "foot lengths",
+      "unit_definition": "foot lengths; positive = knee FORWARD of the toe tip",
+      "text": "-0.10 ± 0.08 foot lengths",
+      "method": null,
+      "inputs": {
+       "knee": "observed",
+       "big_toe": "observed"
+      },
+      "uncertainty_note": "landmark position error; frame-to-frame spread"
+     },
+     "bands": {
+      "meets": "-0.05 to 0.35 foot lengths",
+      "fails": {
+       "knees_far_forward": "≥ 0.6 foot lengths",
+       "knees_behind_toes": "≤ -0.2 foot lengths"
+      },
+      "origin": "implementation (our tolerance, not a number from the document)"
+     },
+     "feedback": null,
+     "caveats": [
+      "The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+     ]
+    },
+    {
+     "rule_id": "hip_drive",
+     "name": "Hip drive — hips up first, not chest up",
+     "category": "hip_drive",
+     "side_view": "partial",
+     "standard": "Out of the bottom, the hips drive straight up while the back angle is held; the chest does not lift first.",
+     "phase": "early_ascent",
+     "timestamp_s": 135.68,
+     "time_range_s": null,
+     "ref_pages": [
+      1,
+      22,
+      23,
+      32,
+      35
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+     ]
+    },
+    {
+     "rule_id": "heels_down",
+     "name": "Feet flat, heels down at the bottom",
+     "category": "balance",
+     "side_view": "partial",
+     "standard": "Heels stay on the floor throughout; the feet stay flat.",
+     "phase": "bottom",
+     "timestamp_s": 135.68,
+     "time_range_s": null,
+     "ref_pages": [
+      22,
+      24
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": [
+      "The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+     ]
+    },
+    {
+     "rule_id": "no_pause_at_bottom",
+     "name": "No stop at the bottom — immediate turnaround",
+     "category": "hip_drive",
+     "side_view": "assessable",
+     "standard": "The lifter reverses at the bottom without stopping, using the stretch reflex.",
+     "phase": "bottom",
+     "timestamp_s": 135.68,
+     "time_range_s": null,
+     "ref_pages": [
+      3,
+      16,
+      32
+     ],
+     "verdict": "cannot_assess",
+     "label": null,
+     "leaning": null,
+     "reason": "rep_incomplete",
+     "reason_text": "The repetition was cut off at the start or end of the video.",
+     "measurement": null,
+     "feedback": null,
+     "caveats": []
+    }
+   ],
+   "counts": {
+    "meets_standard": 0,
+    "does_not_meet_standard": 0,
+    "cannot_assess": 8
+   }
+  }
+ ],
+ "not_assessable": [
+  {
+   "rule_id": "eye_gaze_down",
+   "name": "Eyes on the floor 4–5 feet ahead, chin down",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Head landmarks are visible, but gaze direction and a 4–5 ft floor target cannot be measured reliably from pose landmarks.",
+   "self_check": "Have a partner confirm you look at a spot on the floor about 4–5 feet ahead on every rep (ref p.32–33).",
+   "ref_pages": [
+    23,
+    24,
+    26,
+    32,
+    35
+   ]
+  },
+  {
+   "rule_id": "back_flat",
+   "name": "Back held flat / in lumbar and thoracic extension",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Pose landmarks give only shoulder and hip points; spinal curvature between them is not measured.",
+   "self_check": "Lift the elbows and chest together to lock the upper back before unracking (ref p.29).",
+   "ref_pages": [
+    22,
+    29,
+    32
+   ]
+  },
+  {
+   "rule_id": "bar_position_low_bar",
+   "name": "Bar just below the spine of the scapula (low-bar)",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "The spine of the scapula is under clothing and is not a pose landmark; the bar's height on the back cannot be measured.",
+   "self_check": "Feel for the bony ridge on the shoulder blade; the bar sits just under it (ref p.29).",
+   "ref_pages": [
+    13,
+    29,
+    30,
+    35
+   ]
+  },
+  {
+   "rule_id": "stance_width_toe_angle",
+   "name": "Heels shoulder-width apart, toes out about 30°",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Stance width and toe angle are in the frontal/top plane; a side view cannot see them.",
+   "self_check": "Film from the front or look down at your feet before each set (ref p.19).",
+   "ref_pages": [
+    14,
+    19,
+    32,
+    35
+   ]
+  },
+  {
+   "rule_id": "knees_out",
+   "name": "Knees shoved out, thighs parallel to the feet",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Knee-out tracking is a frontal-plane movement; from the side the near and far knees overlap.",
+   "self_check": "Film from the front to check the knees track over the toes.",
+   "ref_pages": [
+    14,
+    22,
+    33,
+    35
+   ]
+  },
+  {
+   "rule_id": "grip_and_wrists",
+   "name": "Thumbs on top of the bar, wrists straight, elbows up",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Hands and wrists are small, often hidden behind the plates, and not reliably tracked.",
+   "self_check": null,
+   "ref_pages": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "rule_id": "rack_setup_and_unrack",
+   "name": "Rack height (mid-sternum), unrack with both feet under the bar, one step back",
+   "verdict": "cannot_assess",
+   "reason": "not_in_video_scope",
+   "reason_text": "This criterion concerns setup or programming that a single squat video does not show.",
+   "why": "Setup happens before the squat set; most videos start after the unrack. Not assessed.",
+   "self_check": null,
+   "ref_pages": [
+    26,
+    27,
+    30,
+    31,
+    35
+   ]
+  },
+  {
+   "rule_id": "breath_hold",
+   "name": "Big breath held during the rep",
+   "verdict": "cannot_assess",
+   "reason": "not_visible_from_side",
+   "reason_text": "This criterion cannot be judged from a side-view video.",
+   "why": "Breathing is not visible in pose landmarks.",
+   "self_check": null,
+   "ref_pages": [
+    32
+   ]
+  },
+  {
+   "rule_id": "programming_sets_and_load",
+   "name": "Start with the empty bar, sets of five, conservative increments",
+   "verdict": "cannot_assess",
+   "reason": "not_in_video_scope",
+   "reason_text": "This criterion concerns setup or programming that a single squat video does not show.",
+   "why": "Programming advice concerns the whole workout, not the technique of an individual rep.",
+   "self_check": null,
+   "ref_pages": [
+    27,
+    32,
+    33
+   ]
+  }
+ ]
+}

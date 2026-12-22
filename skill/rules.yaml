@@ -96,6 +96,7 @@ reason_codes:
   rep_incomplete: "The repetition was cut off at the start or end of the video."
   not_visible_from_side: "This criterion cannot be judged from a side-view video."
   not_in_video_scope: "This criterion concerns setup or programming that a single squat video does not show."
+  no_rep_assessed: "No squat rep with its bottom position clearly in view was found, so no rep-level rule could be judged."
 
 # =============================================================================
 # RULES
@@ -424,7 +425,8 @@ rules:
     assessment:
       phase: bottom
       metric: heel_lift
-      unit: "foot lengths; heel rise at the bottom compared with the standing start"
+      unit: "foot lengths; how much higher the heel sits relative to the big toe at the bottom than at the standing start"
+      measure_note: "Measured against the toe, not the floor in the image, so a moving camera does not look like a heel lift (evidence/MEASURE_CHECK.md)."
       meets:
         max: 0.05
         origin: implementation
@@ -461,14 +463,19 @@ rules:
     assessment:
       phase: bottom
       metric: bottom_dwell_seconds
-      unit: "seconds the hip stays within 2% of thigh length of its lowest point"
+      unit: "seconds the hip stays within 4% of thigh length of its lowest point"
+      measure_note: "4%, not 2%: hip-height noise after smoothing is 1–2% of thigh, so a 2% band cut real pauses short (evidence/MEASURE_CHECK.md)."
       meets:
         max: 0.35
         origin: implementation
       fails:
-        - min: 0.80
+        - min: 0.50
           label: paused
           origin: implementation
+          note: >
+            Measured: bounce reps 0.13-0.33 s, real paused reps 0.53-0.67 s
+            (evidence/MEASURE_CHECK.md, D16). 0.80 s would have called the
+            real pauses borderline.
     feedback:
       meets: "Turned around at the bottom without stopping, using the stretch reflex (ref p.16, p.32)."
       paused: >

@@ -1,0 +1,823 @@
+{
+ "video": {
+  "path": "barbell_side_heavy_5reps.mp4",
+  "width": 608,
+  "height": 1080,
+  "fps": 30.0,
+  "frame_count": 1332,
+  "duration_s": 44.4
+ },
+ "method": {
+  "lm_sigma_thigh": 0.03,
+  "estimated_factor": 2.0,
+  "midfoot_sigma_thigh": 0.03,
+  "bar_yaw_sigma_foot": 0.1,
+  "bar_torso_sigma_deg": 6.0,
+  "heel_sys_sigma_foot": 0.12,
+  "bottom_window_s": 0.1,
+  "dwell_tol_thigh": 0.04,
+  "mc_samples": 300
+ },
+ "reps": [
+  {
+   "rep": 1,
+   "partial_id": null,
+   "complete": true,
+   "segment": 1,
+   "start_t": 5.2667,
+   "bottom_t": 6.3333,
+   "end_t": 7.4667,
+   "bottom_in_view": true,
+   "scale": {
+    "thigh_px": 167.4,
+    "foot_px": 103.7,
+    "foot_to_thigh": 0.62
+   },
+   "bar_found": true,
+   "bar_jitter_thigh": 0.054,
+   "view": {
+    "side_view_ratio": 0.25,
+    "est_camera_angle_deg": 27.0
+   },
+   "metrics": {
+    "depth_margin": {
+     "value": -0.073,
+     "uncertainty": 0.047,
+     "frames": [
+      188,
+      190,
+      192
+     ],
+     "inputs": {
+      "hip": "observed",
+      "knee": "observed"
+     },
+     "view_sigma": 0.009
+    },
+    "back_angle": {
+     "value": 62.157,
+     "uncertainty": 7.068,
+     "frames": [
+      188,
+      190,
+      192
+     ],
+     "inputs": {
+      "hip": "observed",
+      "bar": "observed"
+     },
+     "method": "hip_to_bar",
+     "view_sigma": 2.638
+    },
+    "knee_toe_offset": {
+     "value": 0.273,
+     "uncertainty": 0.069,
+     "frames": [
+      188,
+      190,
+      192
+     ],
+     "inputs": {
+      "knee": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "heel_lift": {
+     "value": 0.128,
+     "uncertainty": 0.154,
+     "frames": [
+      188,
+      190,
+      192
+     ],
+     "inputs": {
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_midfoot_offset": {
+     "value": 0.323,
+     "uncertainty": 0.138,
+     "frames": [
+      188,
+      190,
+      192
+     ],
+     "inputs": {
+      "bar": "observed",
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_horizontal_range": {
+     "value": 0.318,
+     "uncertainty": 0.1,
+     "frames": [
+      158,
+      160,
+      162,
+      164,
+      166,
+      168,
+      170,
+      172,
+      174,
+      176,
+      178,
+      180,
+      182,
+      184,
+      186,
+      188,
+      190,
+      192,
+      194,
+      196,
+      198,
+      200,
+      202,
+      204,
+      206,
+      208,
+      210,
+      212,
+      214,
+      216,
+      218,
+      220,
+      222,
+      224
+     ],
+     "inputs": {
+      "bar_observed_share": 0.97
+     }
+    },
+    "bottom_dwell_seconds": {
+     "value": 0.2,
+     "uncertainty": 0.067,
+     "frames": [
+      188,
+      192
+     ],
+     "inputs": {
+      "hip": "observed"
+     }
+    },
+    "early_ascent_back_angle_change": {
+     "value": 4.269,
+     "uncertainty": 4.265,
+     "frames": [
+      190,
+      204
+     ],
+     "method": "hip_to_bar",
+     "inputs": {
+      "bar_bottom": "observed",
+      "bar_third": "observed"
+     },
+     "view_sigma": 2.638
+    }
+   }
+  },
+  {
+   "rep": 2,
+   "partial_id": null,
+   "complete": true,
+   "segment": 1,
+   "start_t": 10.9333,
+   "bottom_t": 11.9333,
+   "end_t": 13.1333,
+   "bottom_in_view": true,
+   "scale": {
+    "thigh_px": 167.4,
+    "foot_px": 103.7,
+    "foot_to_thigh": 0.62
+   },
+   "bar_found": true,
+   "bar_jitter_thigh": 0.06,
+   "view": {
+    "side_view_ratio": 0.295,
+    "est_camera_angle_deg": 32.4
+   },
+   "metrics": {
+    "depth_margin": {
+     "value": -0.035,
+     "uncertainty": 0.046,
+     "frames": [
+      356,
+      358,
+      360
+     ],
+     "inputs": {
+      "hip": "observed",
+      "knee": "observed"
+     },
+     "view_sigma": 0.007
+    },
+    "back_angle": {
+     "value": 60.218,
+     "uncertainty": 7.733,
+     "frames": [
+      356,
+      358,
+      360
+     ],
+     "inputs": {
+      "hip": "observed",
+      "bar": "observed"
+     },
+     "method": "hip_to_bar",
+     "view_sigma": 3.998
+    },
+    "knee_toe_offset": {
+     "value": 0.295,
+     "uncertainty": 0.068,
+     "frames": [
+      356,
+      358,
+      360
+     ],
+     "inputs": {
+      "knee": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "heel_lift": {
+     "value": 0.13,
+     "uncertainty": 0.157,
+     "frames": [
+      356,
+      358,
+      360
+     ],
+     "inputs": {
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_midfoot_offset": {
+     "value": 0.36,
+     "uncertainty": 0.151,
+     "frames": [
+      356,
+      358,
+      360
+     ],
+     "inputs": {
+      "bar": "observed",
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_horizontal_range": {
+     "value": 0.175,
+     "uncertainty": 0.108,
+     "frames": [
+      328,
+      330,
+      332,
+      334,
+      336,
+      338,
+      340,
+      342,
+      344,
+      346,
+      348,
+      350,
+      352,
+      354,
+      356,
+      358,
+      360,
+      362,
+      364,
+      366,
+      368,
+      370,
+      372,
+      374,
+      376,
+      378,
+      380,
+      382,
+      384,
+      386,
+      388,
+      390,
+      392,
+      394
+     ],
+     "inputs": {
+      "bar_observed_share": 1.0
+     }
+    },
+    "bottom_dwell_seconds": {
+     "value": 0.2,
+     "uncertainty": 0.067,
+     "frames": [
+      356,
+      360
+     ],
+     "inputs": {
+      "hip": "observed"
+     }
+    },
+    "early_ascent_back_angle_change": {
+     "value": 3.428,
+     "uncertainty": 5.309,
+     "frames": [
+      358,
+      370
+     ],
+     "method": "hip_to_bar",
+     "inputs": {
+      "bar_bottom": "observed",
+      "bar_third": "observed"
+     },
+     "view_sigma": 3.998
+    }
+   }
+  },
+  {
+   "rep": 3,
+   "partial_id": null,
+   "complete": true,
+   "segment": 1,
+   "start_t": 18.2667,
+   "bottom_t": 19.2,
+   "end_t": 20.4667,
+   "bottom_in_view": true,
+   "scale": {
+    "thigh_px": 167.4,
+    "foot_px": 103.7,
+    "foot_to_thigh": 0.62
+   },
+   "bar_found": true,
+   "bar_jitter_thigh": 0.056,
+   "view": {
+    "side_view_ratio": 0.246,
+    "est_camera_angle_deg": 26.6
+   },
+   "metrics": {
+    "depth_margin": {
+     "value": -0.044,
+     "uncertainty": 0.051,
+     "frames": [
+      574,
+      576,
+      578
+     ],
+     "inputs": {
+      "hip": "observed",
+      "knee": "observed"
+     },
+     "view_sigma": 0.005
+    },
+    "back_angle": {
+     "value": 60.788,
+     "uncertainty": 7.006,
+     "frames": [
+      574,
+      576,
+      578
+     ],
+     "inputs": {
+      "hip": "observed",
+      "bar": "observed"
+     },
+     "method": "hip_to_bar",
+     "view_sigma": 2.644
+    },
+    "knee_toe_offset": {
+     "value": 0.341,
+     "uncertainty": 0.085,
+     "frames": [
+      574,
+      576,
+      578
+     ],
+     "inputs": {
+      "knee": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "heel_lift": {
+     "value": 0.125,
+     "uncertainty": 0.166,
+     "frames": [
+      574,
+      576,
+      578
+     ],
+     "inputs": {
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_midfoot_offset": {
+     "value": 0.381,
+     "uncertainty": 0.147,
+     "frames": [
+      574,
+      576,
+      578
+     ],
+     "inputs": {
+      "bar": "observed",
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_horizontal_range": {
+     "value": 0.146,
+     "uncertainty": 0.103,
+     "frames": [
+      548,
+      550,
+      552,
+      554,
+      556,
+      558,
+      560,
+      562,
+      564,
+      566,
+      568,
+      570,
+      572,
+      574,
+      576,
+      578,
+      580,
+      582,
+      584,
+      586,
+      588,
+      590,
+      592,
+      594,
+      596,
+      598,
+      600,
+      602,
+      604,
+      606,
+      608,
+      610,
+      612,
+      614
+     ],
+     "inputs": {
+      "bar_observed_share": 1.0
+     }
+    },
+    "bottom_dwell_seconds": {
+     "value": 0.2,
+     "uncertainty": 0.067,
+     "frames": [
+      574,
+      578
+     ],
+     "inputs": {
+      "hip": "observed"
+     }
+    },
+    "early_ascent_back_angle_change": {
+     "value": 3.781,
+     "uncertainty": 4.235,
+     "frames": [
+      576,
+      590
+     ],
+     "method": "hip_to_bar",
+     "inputs": {
+      "bar_bottom": "observed",
+      "bar_third": "observed"
+     },
+     "view_sigma": 2.644
+    }
+   }
+  },
+  {
+   "rep": 4,
+   "partial_id": null,
+   "complete": true,
+   "segment": 1,
+   "start_t": 27.2667,
+   "bottom_t": 28.2,
+   "end_t": 29.4,
+   "bottom_in_view": true,
+   "scale": {
+    "thigh_px": 167.4,
+    "foot_px": 103.7,
+    "foot_to_thigh": 0.62
+   },
+   "bar_found": true,
+   "bar_jitter_thigh": 0.06,
+   "view": {
+    "side_view_ratio": 0.256,
+    "est_camera_angle_deg": 27.7
+   },
+   "metrics": {
+    "depth_margin": {
+     "value": -0.044,
+     "uncertainty": 0.048,
+     "frames": [
+      844,
+      846,
+      848
+     ],
+     "inputs": {
+      "hip": "observed",
+      "knee": "observed"
+     },
+     "view_sigma": 0.006
+    },
+    "back_angle": {
+     "value": 58.406,
+     "uncertainty": 7.327,
+     "frames": [
+      844,
+      846,
+      848
+     ],
+     "inputs": {
+      "hip": "observed",
+      "bar": "observed"
+     },
+     "method": "hip_to_bar",
+     "view_sigma": 3.024
+    },
+    "knee_toe_offset": {
+     "value": 0.284,
+     "uncertainty": 0.075,
+     "frames": [
+      844,
+      846,
+      848
+     ],
+     "inputs": {
+      "knee": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "heel_lift": {
+     "value": 0.16,
+     "uncertainty": 0.159,
+     "frames": [
+      844,
+      846,
+      848
+     ],
+     "inputs": {
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_midfoot_offset": {
+     "value": 0.47,
+     "uncertainty": 0.15,
+     "frames": [
+      844,
+      846,
+      848
+     ],
+     "inputs": {
+      "bar": "observed",
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_horizontal_range": {
+     "value": 0.359,
+     "uncertainty": 0.108,
+     "frames": [
+      818,
+      820,
+      822,
+      824,
+      826,
+      828,
+      830,
+      832,
+      834,
+      836,
+      838,
+      840,
+      842,
+      844,
+      846,
+      848,
+      850,
+      852,
+      854,
+      856,
+      858,
+      860,
+      862,
+      864,
+      866,
+      868,
+      870,
+      872,
+      874,
+      876,
+      878,
+      880,
+      882
+     ],
+     "inputs": {
+      "bar_observed_share": 1.0
+     }
+    },
+    "bottom_dwell_seconds": {
+     "value": 0.2,
+     "uncertainty": 0.067,
+     "frames": [
+      844,
+      848
+     ],
+     "inputs": {
+      "hip": "observed"
+     }
+    },
+    "early_ascent_back_angle_change": {
+     "value": 3.283,
+     "uncertainty": 4.584,
+     "frames": [
+      846,
+      860
+     ],
+     "method": "hip_to_bar",
+     "inputs": {
+      "bar_bottom": "observed",
+      "bar_third": "observed"
+     },
+     "view_sigma": 3.024
+    }
+   }
+  },
+  {
+   "rep": 5,
+   "partial_id": null,
+   "complete": true,
+   "segment": 1,
+   "start_t": 36.0,
+   "bottom_t": 36.9333,
+   "end_t": 38.2667,
+   "bottom_in_view": true,
+   "scale": {
+    "thigh_px": 167.4,
+    "foot_px": 103.7,
+    "foot_to_thigh": 0.62
+   },
+   "bar_found": true,
+   "bar_jitter_thigh": 0.048,
+   "view": {
+    "side_view_ratio": 0.259,
+    "est_camera_angle_deg": 28.1
+   },
+   "metrics": {
+    "depth_margin": {
+     "value": -0.096,
+     "uncertainty": 0.05,
+     "frames": [
+      1106,
+      1108,
+      1110
+     ],
+     "inputs": {
+      "hip": "observed",
+      "knee": "observed"
+     },
+     "view_sigma": 0.013
+    },
+    "back_angle": {
+     "value": 60.834,
+     "uncertainty": 7.231,
+     "frames": [
+      1106,
+      1108,
+      1110
+     ],
+     "inputs": {
+      "hip": "observed",
+      "bar": "observed"
+     },
+     "method": "hip_to_bar",
+     "view_sigma": 2.952
+    },
+    "knee_toe_offset": {
+     "value": 0.31,
+     "uncertainty": 0.077,
+     "frames": [
+      1106,
+      1108,
+      1110
+     ],
+     "inputs": {
+      "knee": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "heel_lift": {
+     "value": 0.15,
+     "uncertainty": 0.158,
+     "frames": [
+      1106,
+      1108,
+      1110
+     ],
+     "inputs": {
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_midfoot_offset": {
+     "value": 0.379,
+     "uncertainty": 0.134,
+     "frames": [
+      1106,
+      1108,
+      1110
+     ],
+     "inputs": {
+      "bar": "observed",
+      "heel": "observed",
+      "big_toe": "observed"
+     }
+    },
+    "bar_horizontal_range": {
+     "value": 0.289,
+     "uncertainty": 0.091,
+     "frames": [
+      1080,
+      1082,
+      1084,
+      1086,
+      1088,
+      1090,
+      1092,
+      1094,
+      1096,
+      1098,
+      1100,
+      1102,
+      1104,
+      1106,
+      1108,
+      1110,
+      1112,
+      1114,
+      1116,
+      1118,
+      1120,
+      1122,
+      1124,
+      1126,
+      1128,
+      1130,
+      1132,
+      1134,
+      1136,
+      1138,
+      1140,
+      1142,
+      1144,
+      1146,
+      1148
+     ],
+     "inputs": {
+      "bar_observed_share": 1.0
+     }
+    },
+    "bottom_dwell_seconds": {
+     "value": 0.2,
+     "uncertainty": 0.067,
+     "frames": [
+      1108,
+      1112
+     ],
+     "inputs": {
+      "hip": "observed"
+     }
+    },
+    "early_ascent_back_angle_change": {
+     "value": 1.948,
+     "uncertainty": 4.569,
+     "frames": [
+      1108,
+      1124
+     ],
+     "method": "hip_to_bar",
+     "inputs": {
+      "bar_bottom": "observed",
+      "bar_third": "observed"
+     },
+     "view_sigma": 2.952
+    }
+   }
+  }
+ ]
+}
