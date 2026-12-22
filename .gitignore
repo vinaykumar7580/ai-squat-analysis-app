@@ -1,7 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
-backend/models/*.task
+backend/models/rtmpose/
 backend/jobs/
 node_modules/
 frontend/dist/
