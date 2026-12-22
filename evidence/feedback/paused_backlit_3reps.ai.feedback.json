@@ -1,0 +1,253 @@
+{
+ "source": "ai",
+ "model": "gemini-3.5-flash-lite",
+ "fallback_reason": null,
+ "validation_problems": [],
+ "attempts": 1,
+ "overall_summary": "3 complete reps were assessed in this video. Knee position met the standard, but pausing at the bottom was an issue on rep 1 and rep 2. Several metrics were too close to call due to camera angle and measurement limits, and bar path rules could not be checked because the barbell was not tracked.",
+ "top_priority": {
+  "rule_id": "no_pause_at_bottom",
+  "why": "There was a noticeable stop at the bottom on multiple reps; the document states \"don't stop at the bottom. Just go down and immediately come back up\" (ref p.32)."
+ },
+ "findings": [
+  {
+   "rep": 1,
+   "rule_id": "depth_below_parallel",
+   "result": "cannot_assess",
+   "explanation": "Measured +0.02 ± 0.07 thigh lengths at 3.14 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 1,
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": "The barbell could not be tracked reliably, so bar-position rules cannot be judged."
+  },
+  {
+   "rep": 1,
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": "The barbell could not be tracked reliably, so bar-position rules cannot be judged."
+  },
+  {
+   "rep": 1,
+   "rule_id": "back_angle_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 57 ± 9 ° at 3.14 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 1,
+   "rule_id": "knee_forward_of_toes",
+   "result": "meets_standard",
+   "explanation": "Measured +0.17 ± 0.14 foot lengths at 3.14 s, which is inside our meets band (-0.05 to 0.35 foot lengths).",
+   "feedback": "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22).",
+   "uncertainty": null
+  },
+  {
+   "rep": 1,
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "Measured +6 ± 10 ° at 3.4 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 1,
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "Measured +0.09 ± 0.17 foot lengths at 3.14 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 1,
+   "rule_id": "no_pause_at_bottom",
+   "result": "does_not_meet_standard",
+   "explanation": "Measured 0.67 ± 0.07 s at 3.14 s, which is outside our meets band (≤ 0.35 s) and inside our fails band (≥ 0.5 s).",
+   "feedback": "There was a noticeable stop at the bottom. The document says \"don't stop at the bottom. Just go down and immediately come back up\" (ref p.32) — the bounce is the stretch reflex that helps you out of the hole (ref p.3, p.16).",
+   "uncertainty": null
+  },
+  {
+   "rep": 2,
+   "rule_id": "depth_below_parallel",
+   "result": "cannot_assess",
+   "explanation": "Measured +0.02 ± 0.07 thigh lengths at 10.88 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 2,
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": "The barbell could not be tracked reliably, so bar-position rules cannot be judged."
+  },
+  {
+   "rep": 2,
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": "The barbell could not be tracked reliably, so bar-position rules cannot be judged."
+  },
+  {
+   "rep": 2,
+   "rule_id": "back_angle_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 57 ± 9 ° at 10.88 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 2,
+   "rule_id": "knee_forward_of_toes",
+   "result": "meets_standard",
+   "explanation": "Measured +0.09 ± 0.10 foot lengths at 10.88 s, which is inside our meets band (-0.05 to 0.35 foot lengths).",
+   "feedback": "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22).",
+   "uncertainty": null
+  },
+  {
+   "rep": 2,
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "Measured -2 ± 10 ° at 10.88 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 2,
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "Measured +0.09 ± 0.17 foot lengths at 10.88 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 2,
+   "rule_id": "no_pause_at_bottom",
+   "result": "does_not_meet_standard",
+   "explanation": "Measured 0.60 ± 0.07 s at 10.88 s, which is outside our meets band (≤ 0.35 s) and inside our fails band (≥ 0.5 s).",
+   "feedback": "There was a noticeable stop at the bottom. The document says \"don't stop at the bottom. Just go down and immediately come back up\" (ref p.32) — the bounce is the stretch reflex that helps you out of the hole (ref p.3, p.16).",
+   "uncertainty": null
+  },
+  {
+   "rep": 3,
+   "rule_id": "depth_below_parallel",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.08 ± 0.07 thigh lengths at 20.42 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 3,
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": "The barbell could not be tracked reliably, so bar-position rules cannot be judged."
+  },
+  {
+   "rep": 3,
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": "The barbell could not be tracked reliably, so bar-position rules cannot be judged."
+  },
+  {
+   "rep": 3,
+   "rule_id": "back_angle_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 55 ± 10 ° at 20.42 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 3,
+   "rule_id": "knee_forward_of_toes",
+   "result": "meets_standard",
+   "explanation": "Measured +0.13 ± 0.10 foot lengths at 20.42 s, which is inside our meets band (-0.05 to 0.35 foot lengths).",
+   "feedback": "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22).",
+   "uncertainty": null
+  },
+  {
+   "rep": 3,
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "Measured +3 ± 11 ° at 20.55 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 3,
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "Measured +0.14 ± 0.17 foot lengths at 20.42 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  },
+  {
+   "rep": 3,
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 0.53 ± 0.07 s at 20.42 s. This falls into our borderline zone between the meets and fails bands, so it is too close to call.",
+   "feedback": null,
+   "uncertainty": "Measurement falls between the meets and fails bands — too close to call given landmark error."
+  }
+ ],
+ "not_checked": [
+  {
+   "rule_id": "eye_gaze_down",
+   "why": "Head landmarks are visible, but gaze direction and a 4–5 ft floor target cannot be measured reliably from pose landmarks.",
+   "self_check": "Have a partner confirm you look at a spot on the floor about 4–5 feet ahead on every rep (ref p.32–33)."
+  },
+  {
+   "rule_id": "back_flat",
+   "why": "Pose landmarks give only shoulder and hip points; spinal curvature between them is not measured.",
+   "self_check": "Lift the elbows and chest together to lock the upper back before unracking (ref p.29)."
+  },
+  {
+   "rule_id": "bar_position_low_bar",
+   "why": "The spine of the scapula is under clothing and is not a pose landmark; the bar's height on the back cannot be measured.",
+   "self_check": "Feel for the bony ridge on the shoulder blade; the bar sits just under it (ref p.29)."
+  },
+  {
+   "rule_id": "stance_width_toe_angle",
+   "why": "Stance width and toe angle are in the frontal/top plane; a side view cannot see them.",
+   "self_check": "Film from the front or look down at your feet before each set (ref p.19)."
+  },
+  {
+   "rule_id": "knees_out",
+   "why": "Knee-out tracking is a frontal-plane movement; from the side the near and far knees overlap.",
+   "self_check": "Film from the front to check the knees track over the toes."
+  },
+  {
+   "rule_id": "grip_and_wrists",
+   "why": "Hands and wrists are small, often hidden behind the plates, and not reliably tracked.",
+   "self_check": "The thumbs should be placed on top of the bar so that the wrists can be held in a straight line with the forearms. The elbows should be cranked up to trap the bar between the hands and the back (ref p.28)."
+  },
+  {
+   "rule_id": "rack_setup_and_unrack",
+   "why": "Setup happens before the squat set; most videos start after the unrack. Not assessed.",
+   "self_check": "Set the rack height so that the bar in the rack is at about the level of your mid-sternum, and ALWAYS STEP BACK OUT OF THE RACK (ref p.26, 30)."
+  },
+  {
+   "rule_id": "breath_hold",
+   "why": "Breathing is not visible in pose landmarks.",
+   "self_check": "Now, take a big breath and hold it (ref p.32)."
+  },
+  {
+   "rule_id": "programming_sets_and_load",
+   "why": "Programming advice concerns the whole workout, not the technique of an individual rep.",
+   "self_check": "Sets of five are a good number to learn with (ref p.33)."
+  }
+ ]
+}

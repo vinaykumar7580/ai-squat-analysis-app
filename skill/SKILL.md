@@ -45,28 +45,42 @@ If the two ever disagree, `rules.yaml` wins.
 
 ## 2. What the agent receives
 
+The full `rules.yaml`, then the analysis results (built by
+`backend/pipeline/feedback.py` from the rule engine's output):
+
 ```jsonc
 {
-  "video": { "duration_s": 18.2, "fps": 30, "facing": "right", "side_view_ok": true },
-  "bar_tracking": { "status": "observed" | "estimated" | "failed" },
+  "video": { "duration_s": 44.4 },
+  "summary": { "headline": "3 complete reps assessed.", "video_issues": [], "complete_reps": 3, ... },
+  "verdict_rule": "meets / does not meet only when the whole value ± uncertainty lies inside the band; ...",
+  "rule_summary": [
+    { "rule_id": "no_pause_at_bottom", "overall": "does_not_meet_standard",   // or meets_standard,
+      "meets": 0, "does_not_meet": 2, "cannot_assess": 1,                     // meets_where_assessed,
+      "failed_reps": ["rep 1", "rep 2"], "fail_labels": ["paused"], ... }      // cannot_assess
+  ],
   "reps": [
     {
-      "rep": 1, "start_frame": 12, "bottom_frame": 48, "end_frame": 91,
-      "bottom_time_s": 1.6,
+      "rep": 1,                     // rep number, or a letter for a partial movement
+      "complete": true, "bottom_time_s": 3.1,
+      "notes": ["The camera is about 45° off a true side view; ..."],
       "findings": [
         {
-          "rule_id": "depth_below_parallel",
-          "result": "meets_standard",
-          "label": null,                    // fail label, e.g. "above_parallel"
-          "measurement": { "metric": "depth_margin", "value": 0.07, "unit": "thigh lengths" },
-          "frame": 48, "time_s": 1.6,
-          "confidence": "observed" | "estimated",
-          "reason_code": null               // set when result = cannot_assess
+          "rule_id": "no_pause_at_bottom",
+          "result": "does_not_meet_standard",   // or meets_standard / cannot_assess
+          "label": "paused",                    // fail label, "meets", or null
+          "leaning": null,                      // when borderline: the band the value falls in
+          "reason_code": null,                  // set when result = cannot_assess
+          "time_s": 3.1,
+          "measurement": "0.67 ± 0.07 s",       // null when not measured
+          "inputs": { "hip": "observed" },      // observed / estimated per point
+          "uncertainty_sources": "one analysed frame",
+          "our_bands": { "meets": "≤ 0.35 s", "fails": { "paused": "≥ 0.5 s" }, "origin": "implementation ..." },
+          "caveats": []
         }
       ]
     }
   ],
-  "rules": "<contents of rules.yaml>"
+  "not_checked": [ { "rule_id": "eye_gaze_down", "reason_code": "not_visible_from_side" } ]
 }
 ```
 

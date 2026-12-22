@@ -8,6 +8,6 @@ opencv-python-headless==5.1.0.95
 onnxruntime==1.32.0
 rtmlib==0.0.16
 PyYAML==6.0.5
-anthropic==2.24.0
+google-genai==3.12.0
 imageio-ffmpeg==0.8.2
 yt-dlp==2026.12.12

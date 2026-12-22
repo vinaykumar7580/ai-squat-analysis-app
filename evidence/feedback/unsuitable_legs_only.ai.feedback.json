@@ -1,0 +1,57 @@
+{
+ "source": "ai",
+ "model": "gemini-3.5-flash-lite",
+ "fallback_reason": null,
+ "validation_problems": [],
+ "attempts": 2,
+ "overall_summary": "No complete repetitions could be assessed because part of the body was out of frame or no lifter was detected for most of the video. Please ensure the entire body remains visible throughout the lift when filming.",
+ "top_priority": null,
+ "findings": [],
+ "not_checked": [
+  {
+   "rule_id": "back_flat",
+   "why": "Pose landmarks give only shoulder and hip points; spinal curvature between them is not measured from a side view.",
+   "self_check": "Lift the elbows and chest together to lock the upper back before unracking (ref p.29)."
+  },
+  {
+   "rule_id": "bar_position_low_bar",
+   "why": "The spine of the scapula is under clothing and is not a pose landmark; the bar's height on the back cannot be measured from the side.",
+   "self_check": "Feel for the bony ridge on the shoulder blade; the bar sits just under it (ref p.29)."
+  },
+  {
+   "rule_id": "breath_hold",
+   "why": "Breathing is not visible in pose landmarks.",
+   "self_check": "Take a big breath and hold it during each rep (ref p.32)."
+  },
+  {
+   "rule_id": "eye_gaze_down",
+   "why": "Head landmarks are visible, but gaze direction and a 4–5 ft floor target cannot be measured reliably from pose landmarks.",
+   "self_check": "Have a partner confirm you look at a spot on the floor about 4–5 feet ahead on every rep (ref p.32–33)."
+  },
+  {
+   "rule_id": "grip_and_wrists",
+   "why": "Hands and wrists are small, often hidden behind the plates, and not reliably tracked.",
+   "self_check": "Place thumbs on top of the bar with wrists straight and elbows up (ref p.28)."
+  },
+  {
+   "rule_id": "knees_out",
+   "why": "Knee-out tracking is a frontal-plane movement; from the side the near and far knees overlap.",
+   "self_check": "Film from the front to check the knees track over the toes."
+  },
+  {
+   "rule_id": "programming_sets_and_load",
+   "why": "Programming advice concerns the whole workout, not the technique of an individual rep.",
+   "self_check": "Start with the empty bar and use sets of five (ref p.32–33)."
+  },
+  {
+   "rule_id": "rack_setup_and_unrack",
+   "why": "Setup happens before the squat set; most videos start after the unrack. Not assessed.",
+   "self_check": "Set the rack height to mid-sternum and take one step back after unracking (ref p.26, p.30)."
+  },
+  {
+   "rule_id": "stance_width_toe_angle",
+   "why": "Stance width and toe angle are in the frontal/top plane; a side view cannot see them.",
+   "self_check": "Film from the front or look down at your feet before each set (ref p.19)."
+  }
+ ]
+}

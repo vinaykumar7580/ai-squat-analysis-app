@@ -1,0 +1,122 @@
+{
+ "source": "rules",
+ "model": null,
+ "fallback_reason": "rules_only_requested",
+ "validation_problems": [],
+ "attempts": 0,
+ "overall_summary": "1 complete rep assessed. Met the standard on every rep: Squat depth — hip crease below top of the knee; Back angle at the bottom (about 45°); Knees just a little forward of the toes at the bottom. Too close to call or not measurable: Bar over the middle of the foot at the bottom; Bar travels in a vertical line; Hip drive — hips up first, not chest up; Feet flat, heels down at the bottom; No stop at the bottom — immediate turnaround. 9 points from the document can't be checked from a side view.",
+ "top_priority": null,
+ "findings": [
+  {
+   "rep": 1,
+   "rule_id": "depth_below_parallel",
+   "result": "meets_standard",
+   "explanation": "Measured +0.18 ± 0.07 thigh lengths at 6.1 s. Our measurement band for meeting the standard is ≥ 0.02 thigh lengths.",
+   "feedback": "Hip crease dropped below the top of the knee — full depth as defined in Figure 2-1 (ref p.2, p.15).",
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; estimated points (knee) count double; camera angle off a true side view."
+  },
+  {
+   "rep": 1,
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "Measured +0.23 ± 0.16 foot lengths at 6.1 s. Our measurement band for meeting the standard is -0.2 to 0.2 foot lengths. Measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; bar may not be square to the camera (±0.1 foot); bar tracking jitter."
+  },
+  {
+   "rep": 1,
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "Measured 0.58 ± 0.13 foot lengths at 1.5 s. Our measurement band for meeting the standard is ≤ 0.3 foot lengths. Measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; bar tracking jitter. Leaning towards 'bar_drift', but within measurement error of the boundary."
+  },
+  {
+   "rep": 1,
+   "rule_id": "back_angle_bottom",
+   "result": "meets_standard",
+   "explanation": "Measured 43 ± 8 ° at 6.1 s. Our measurement band for meeting the standard is 33 to 57 °.",
+   "feedback": "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22).",
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; shoulder hidden by the plate, so the torso line runs hip→bar (±6°); camera angle off a true side view."
+  },
+  {
+   "rep": 1,
+   "rule_id": "knee_forward_of_toes",
+   "result": "meets_standard",
+   "explanation": "Measured +0.12 ± 0.11 foot lengths at 6.1 s. Our measurement band for meeting the standard is -0.05 to 0.35 foot lengths.",
+   "feedback": "Knees were just a little forward of the toes, as in Figure 2-13 (ref p.22).",
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; estimated points (knee) count double. The toe landmark is estimated through the shoe and is noisy; knee-out (frontal plane) cannot be seen."
+  },
+  {
+   "rep": 1,
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "Measured +9 ± 7 ° at 6.2 s. Our measurement band for meeting the standard is -10 to 10 °. Measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; shoulder hidden by the plate, so the torso line runs hip→bar (±6°); camera angle off a true side view. Hip drive is a muscular intent; we infer it from how the back angle changes in the first part of the ascent."
+  },
+  {
+   "rep": 1,
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "Measured +0.09 ± 0.16 foot lengths at 6.1 s. Our measurement band for meeting the standard is ≤ 0.05 foot lengths. Measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": "The ± comes from: landmark position error; frame-to-frame spread; heel point is estimated through the shoe (±0.12 foot). The heel landmark is estimated through the shoe; small lifts are below measurement accuracy."
+  },
+  {
+   "rep": 1,
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 0.53 ± 0.07 s at 6.1 s. Our measurement band for meeting the standard is ≤ 0.35 s. Measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": "The ± comes from: one analysed frame. Leaning towards 'paused', but within measurement error of the boundary."
+  }
+ ],
+ "not_checked": [
+  {
+   "rule_id": "eye_gaze_down",
+   "why": "Head landmarks are visible, but gaze direction and a 4–5 ft floor target cannot be measured reliably from pose landmarks.",
+   "self_check": "Have a partner confirm you look at a spot on the floor about 4–5 feet ahead on every rep (ref p.32–33)."
+  },
+  {
+   "rule_id": "back_flat",
+   "why": "Pose landmarks give only shoulder and hip points; spinal curvature between them is not measured.",
+   "self_check": "Lift the elbows and chest together to lock the upper back before unracking (ref p.29)."
+  },
+  {
+   "rule_id": "bar_position_low_bar",
+   "why": "The spine of the scapula is under clothing and is not a pose landmark; the bar's height on the back cannot be measured.",
+   "self_check": "Feel for the bony ridge on the shoulder blade; the bar sits just under it (ref p.29)."
+  },
+  {
+   "rule_id": "stance_width_toe_angle",
+   "why": "Stance width and toe angle are in the frontal/top plane; a side view cannot see them.",
+   "self_check": "Film from the front or look down at your feet before each set (ref p.19)."
+  },
+  {
+   "rule_id": "knees_out",
+   "why": "Knee-out tracking is a frontal-plane movement; from the side the near and far knees overlap.",
+   "self_check": "Film from the front to check the knees track over the toes."
+  },
+  {
+   "rule_id": "grip_and_wrists",
+   "why": "Hands and wrists are small, often hidden behind the plates, and not reliably tracked.",
+   "self_check": null
+  },
+  {
+   "rule_id": "rack_setup_and_unrack",
+   "why": "Setup happens before the squat set; most videos start after the unrack. Not assessed.",
+   "self_check": null
+  },
+  {
+   "rule_id": "breath_hold",
+   "why": "Breathing is not visible in pose landmarks.",
+   "self_check": null
+  },
+  {
+   "rule_id": "programming_sets_and_load",
+   "why": "Programming advice concerns the whole workout, not the technique of an individual rep.",
+   "self_check": null
+  }
+ ]
+}

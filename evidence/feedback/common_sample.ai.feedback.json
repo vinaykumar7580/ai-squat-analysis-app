@@ -1,0 +1,445 @@
+{
+ "source": "ai",
+ "model": "gemini-3.5-flash-lite",
+ "fallback_reason": null,
+ "validation_problems": [],
+ "attempts": 1,
+ "overall_summary": "No complete reps could be assessed, but 6 partial movements had a visible bottom position. Some movements did not meet the standard for squat depth. The back angle met the standard where checked, while several rules could not be checked due to incomplete movements or tracking limits.",
+ "top_priority": {
+  "rule_id": "depth_below_parallel",
+  "why": "Several partial movements stayed above parallel, and full depth must be accepted without exception (ref p.33)."
+ },
+ "findings": [
+  {
+   "rep": "B",
+   "rule_id": "depth_below_parallel",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.19 ± 0.04 thigh lengths at 88.48 s. This measurement is close to our band but too close to call.",
+   "feedback": null,
+   "uncertainty": "Leaning towards 'above_parallel', but within measurement error of the boundary."
+  },
+  {
+   "rep": "B",
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "B",
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "B",
+   "rule_id": "back_angle_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 58 ± 2 ° at 88.48 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "B",
+   "rule_id": "knee_forward_of_toes",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.10 ± 0.07 foot lengths at 88.48 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "B",
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "B",
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "B",
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "depth_below_parallel",
+   "result": "does_not_meet_standard",
+   "explanation": "Measured -0.24 ± 0.04 thigh lengths at 93.92 s, which falls outside our meets band.",
+   "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "back_angle_bottom",
+   "result": "meets_standard",
+   "explanation": "Measured 55 ± 2 ° at 93.92 s, which lies inside our meets band.",
+   "feedback": "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22).",
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "knee_forward_of_toes",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.12 ± 0.07 foot lengths at 93.92 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "C",
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "depth_below_parallel",
+   "result": "does_not_meet_standard",
+   "explanation": "Measured -0.25 ± 0.04 thigh lengths at 129.28 s, which falls outside our meets band.",
+   "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "back_angle_bottom",
+   "result": "meets_standard",
+   "explanation": "Measured 55 ± 2 ° at 129.28 s, which lies inside our meets band.",
+   "feedback": "Back angle was close to the ~45° shown in Figure 2-13 (ref p.22).",
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "knee_forward_of_toes",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.12 ± 0.12 foot lengths at 129.28 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "D",
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "depth_below_parallel",
+   "result": "does_not_meet_standard",
+   "explanation": "Measured -0.27 ± 0.09 thigh lengths at 133.76 s, which falls outside our meets band.",
+   "feedback": "This rep stayed above parallel. The document lists the usual causes: not looking down, not shoving the knees out, a stance that is too narrow or too wide, or not committing to going deep (ref p.35). It also notes that \"most of the time, if you are high, it is because your knees are not out\" (ref p.33).",
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "back_angle_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 56 ± 5 ° at 133.76 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "knee_forward_of_toes",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.12 ± 0.08 foot lengths at 133.76 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "E",
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "F",
+   "rule_id": "depth_below_parallel",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.23 ± 0.10 thigh lengths at 134.72 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": "Leaning towards 'above_parallel', but within measurement error of the boundary."
+  },
+  {
+   "rep": "F",
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "F",
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "F",
+   "rule_id": "back_angle_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 55 ± 5 ° at 134.72 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "F",
+   "rule_id": "knee_forward_of_toes",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.10 ± 0.08 foot lengths at 134.72 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "F",
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "F",
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "F",
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "G",
+   "rule_id": "depth_below_parallel",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.17 ± 0.09 thigh lengths at 135.68 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": "Leaning towards 'above_parallel', but within measurement error of the boundary."
+  },
+  {
+   "rep": "G",
+   "rule_id": "bar_over_midfoot",
+   "result": "cannot_assess",
+   "explanation": "The barbell could not be tracked reliably, so bar-position rules cannot be judged.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "G",
+   "rule_id": "bar_path_vertical",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "G",
+   "rule_id": "back_angle_bottom",
+   "result": "cannot_assess",
+   "explanation": "Measured 55 ± 6 ° at 135.68 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "G",
+   "rule_id": "knee_forward_of_toes",
+   "result": "cannot_assess",
+   "explanation": "Measured -0.10 ± 0.08 foot lengths at 135.68 s. This measurement falls between the meets and fails bands — too close to call given landmark error.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "G",
+   "rule_id": "hip_drive",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "G",
+   "rule_id": "heels_down",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  },
+  {
+   "rep": "G",
+   "rule_id": "no_pause_at_bottom",
+   "result": "cannot_assess",
+   "explanation": "That repetition was cut off at the start or end of the video.",
+   "feedback": null,
+   "uncertainty": null
+  }
+ ],
+ "not_checked": [
+  {
+   "rule_id": "eye_gaze_down",
+   "why": "Head landmarks are visible, but gaze direction and a 4–5 ft floor target cannot be measured reliably from pose landmarks.",
+   "self_check": "Have a partner confirm you look at a spot on the floor about 4–5 feet ahead on every rep (ref p.32–33)."
+  },
+  {
+   "rule_id": "back_flat",
+   "why": "Pose landmarks give only shoulder and hip points; spinal curvature between them is not measured.",
+   "self_check": "Lift the elbows and chest together to lock the upper back before unracking (ref p.29)."
+  },
+  {
+   "rule_id": "bar_position_low_bar",
+   "why": "The spine of the scapula is under clothing and is not a pose landmark; the bar's height on the back cannot be measured.",
+   "self_check": "Feel for the bony ridge on the shoulder blade; the bar sits just under it (ref p.29)."
+  },
+  {
+   "rule_id": "stance_width_toe_angle",
+   "why": "Stance width and toe angle are in the frontal/top plane; a side view cannot see them.",
+   "self_check": "Film from the front or look down at your feet before each set (ref p.19)."
+  },
+  {
+   "rule_id": "knees_out",
+   "why": "Knee-out tracking is a frontal-plane movement; from the side the near and far knees overlap.",
+   "self_check": "Film from the front to check the knees track over the toes."
+  },
+  {
+   "rule_id": "grip_and_wrists",
+   "why": "Hands and wrists are small, often hidden behind the plates, and not reliably tracked.",
+   "self_check": ""
+  },
+  {
+   "rule_id": "rack_setup_and_unrack",
+   "why": "Setup happens before the squat set; most videos start after the unrack. Not assessed.",
+   "self_check": ""
+  },
+  {
+   "rule_id": "breath_hold",
+   "why": "Breathing is not visible in pose landmarks.",
+   "self_check": ""
+  },
+  {
+   "rule_id": "programming_sets_and_load",
+   "why": "Programming advice concerns the whole workout, not the technique of an individual rep.",
+   "self_check": ""
+  }
+ ]
+}
