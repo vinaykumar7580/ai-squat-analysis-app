@@ -11,7 +11,7 @@ BASE=https://huggingface.co/Tau-J/RTMPose/resolve/main/rtmposev1/onnx_sdk
 fetch() {  # $1 = zip name without .zip, $2 = output .onnx name
   [ -f "$2" ] && { echo "have $2"; return; }
   curl -sSL -o "$1.zip" "$BASE/$1.zip"
-  python -c "import zipfile,sys;zipfile.ZipFile(sys.argv[1]).extractall('tmp')" "$1.zip"
+  "${PYTHON:-python}" -c "import zipfile,sys;zipfile.ZipFile(sys.argv[1]).extractall('tmp')" "$1.zip"
   mv tmp/*/*/*/end2end.onnx "$2"
   rm -rf tmp "$1.zip"
   echo "got $2"
